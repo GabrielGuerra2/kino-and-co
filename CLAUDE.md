@@ -54,7 +54,7 @@ Fonctionnement simulé pour l'instant :
 ## Design (à respecter)
 Thème « salle obscure », sobre, pas de look « généré par IA » (pas de dégradés décoratifs, pas de cartes identiques partout, pas d'emoji).
 - Couleurs : noir `#000`, salle `#100E13`, surface `#1B1820`, trait `#2E2A33`, texte `#EEE9F0`, texte doux `#A9A0AC`,
-  lumière (actions) `#F3C77B`, velours (VO, sièges libres) `#8C1A2B`, velours clair (contour des sièges libres, places fauteuil) `#C4475C`, sous-titres allemands `#F7DC6F`, papier des billets `#EFE6D6`.
+  lumière (actions) `#F3C77B`, velours (VO, sièges libres) `#8C1A2B`, velours clair (places fauteuil) `#C4475C`, sous-titres allemands `#F7DC6F`, papier des billets `#EFE6D6`.
 - Polices : **Bodoni Moda** (titres) et **Schibsted Grotesk** (texte), via Google Fonts.
 - Éléments signature : horaires sur une pellicule, grille horaire avec ligne « maintenant », sièges dessinés, billet en papier avec perforation et code-barres, générique de fin (« Fin / Ende ») en pied de page.
 - Accessibilité : boutons et liens réels, cibles ≥ 44 px, focus visible, `prefers-reduced-motion` respecté, contrastes suffisants.
