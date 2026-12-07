@@ -8,8 +8,11 @@ Site web d'un cinéma fictif, **Kino & Co**, réalisé pour un **projet scolaire
 - Gabriel est lycéen : explique tes changements simplement, en français, et commente le code en français.
 
 ## État actuel
-Tout le site tient dans **un seul fichier, `index.html`** (HTML + CSS + JavaScript, sans framework ni serveur).
-Il s'ouvre directement dans un navigateur.
+Le site tient en **trois fichiers**, sans framework ni serveur (il s'ouvre directement dans un navigateur) :
+- `index.html` : la structure fixe (en-tête, zone `<main id="app">`, pied de page, fenêtre bande-annonce) ;
+- `style.css` : toute l'apparence (couleurs, polices, mise en page, mobile, impression) ;
+- `script.js` : textes FR/DE (`T`), données d'exemple, pages, routeur, actions et formulaires.
+Les trois fichiers doivent rester dans le même dossier.
 
 Pages (navigation par le hash de l'URL, ex. `#/programme`) :
 - `#/` accueil : affiches qui défilent (pause au survol + bouton), séances du jour, ciné franco-allemand, prochainement, tarifs
@@ -43,7 +46,7 @@ pour empêcher deux personnes de réserver la même place).
 Au chargement de la page de réservation, le site devra demander à la base les places déjà prises pour la séance.
 
 ## Prochaines étapes souhaitées
-1. **Réorganiser le code** en `index.html`, `style.css` et `script.js`, avec des **commentaires en français** pour chaque partie, sans changer le fonctionnement.
+1. ~~Réorganiser le code en `index.html`, `style.css` et `script.js`~~ (fait).
 2. Préparer le branchement à la base de données (probablement un petit serveur PHP + MySQL) : remplacer les données d'exemple par des appels au serveur.
 3. Afficher les vraies affiches via TMDB et ajouter l'attribution dans le générique.
 4. Ajouter une page admin (ajouter un film, une séance).

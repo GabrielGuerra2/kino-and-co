@@ -1,0 +1,261 @@
+/* ==========================================================
+   Kino & Co – feuille de style (style.css)
+   Tout l'apparence du site : couleurs, polices, mise en page.
+   Thème « salle obscure » : voir la partie Design de CLAUDE.md.
+   ========================================================== */
+
+/* ========== 1. Couleurs et polices ==========
+   Variables réutilisées partout avec var(--nom).
+   Pour changer une couleur du site, il suffit de la changer ici. */
+:root{
+  --noir:#000;--salle:#100E13;--surface:#1B1820;--trait:#2E2A33;--texte:#EEE9F0;--doux:#A9A0AC;--clair:#D8D0DA;
+  --lumiere:#F3C77B;--velours:#8C1A2B;--sous-titre:#F7DC6F;--papier:#EFE6D6;--encre:#1E1A16;--encre-doux:#6B6157;
+  --vf:#2E2A35;--occupe:#3A3540;
+  --serif:'Bodoni Moda','Didot',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;
+}
+
+/* ========== 2. Réglages de base ==========
+   Page, liens, focus visible au clavier (accessibilité), texte réservé aux lecteurs d'écran (.sr). */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--salle);color:var(--texte);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--lumiere)}a:hover{color:#FFE0A8}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--lumiere);outline-offset:3px}
+button{font-family:inherit}
+img,svg{display:block}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Conteneur centré (largeur max 1280 px) et styles de texte communs */
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.serif{font-family:var(--serif)}
+.italique{font-style:italic;font-weight:500}
+.titre-page{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(44px,6vw,80px);line-height:.95;letter-spacing:-1.5px}
+.titre-section{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(36px,4.4vw,56px);line-height:1;letter-spacing:-1px}
+.sous{margin:12px 0 0;font-size:17px;color:var(--doux);max-width:60ch}
+.lien-fort{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.section{padding:72px 0}
+
+/* ========== 3. Composants réutilisables ==========
+   Boutons (.btn), pilules, onglets, champs de formulaire, légendes. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;padding:14px 22px;min-height:48px;background:var(--lumiere);color:#1A1206;font:600 16px var(--sans);cursor:pointer;text-decoration:none}
+.btn:hover{background:#FFD892;color:#1A1206}
+.btn[disabled]{background:#4A4450;color:#A9A0AC;cursor:not-allowed}
+.btn-contour{background:transparent;color:var(--texte);border:1px solid var(--trait)}
+.btn-contour:hover{background:var(--surface);color:var(--texte)}
+.pilule{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--trait);border-radius:999px;padding:10px 16px;min-height:44px;font:500 15px var(--sans);color:var(--texte);background:transparent;cursor:pointer}
+/* Onglets (jours du programme, connexion / inscription) */
+.onglets{display:flex;gap:28px;overflow-x:auto;border-bottom:1px solid var(--trait);scrollbar-width:none}
+.onglet{border:0;background:transparent;color:var(--doux);font:500 16px var(--sans);padding:10px 2px;min-height:44px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.onglet[aria-selected="true"]{color:var(--texte);font-weight:600;border-bottom-color:var(--lumiere)}
+/* Champs de formulaire ; .en-erreur affiche le message d'erreur en rouge */
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ label{font-weight:600;font-size:15px}
+.champ input,.champ textarea,.champ select,select.select{font:500 16px var(--sans);color:var(--texte);background:var(--surface);border:1px solid var(--trait);border-radius:6px;padding:12px 14px;min-height:48px;width:100%}
+.champ .aide{font-size:14px;color:var(--doux)}
+.champ .erreur{font-size:14px;color:#FF9AA5;display:none}
+.champ.en-erreur input{border-color:#FF6B7C}
+.champ.en-erreur .erreur{display:block}
+/* Légende des couleurs (VF / VO / passé, sièges) */
+.legende{display:flex;flex-wrap:wrap;gap:24px;font-size:14px;color:var(--doux)}
+.legende span{display:flex;align-items:center;gap:8px}
+.carre{width:22px;height:12px;border-radius:2px;display:inline-block}
+
+/* ========== 4. Styles de chaque partie du site ========== */
+
+/* En-tête */
+.entete{background:var(--noir);position:sticky;top:0;z-index:20;border-bottom:1px solid #16141A}
+.entete .wrap{display:flex;align-items:center;gap:12px 36px;padding-top:14px;padding-bottom:14px}
+.logo{text-decoration:none;color:var(--texte);font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1;white-space:nowrap}
+.logo:hover{color:var(--texte)}
+.logo em{font-weight:400}
+.nav{display:flex;flex-wrap:wrap;gap:4px 28px;flex:1}
+.nav a{color:var(--doux);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;font-weight:500;font-size:15px}
+.nav a:hover{color:var(--texte)}
+.nav a[aria-current="page"]{color:var(--texte);border-bottom-color:var(--lumiere)}
+.langues{display:flex;gap:4px}
+.langues button{border:1px solid transparent;background:transparent;color:var(--doux);border-radius:4px;padding:6px 10px;min-height:36px;font:500 14px var(--sans);cursor:pointer}
+.langues button[aria-pressed="true"]{border-color:var(--texte);color:var(--texte);font-weight:600}
+.compte{display:flex;align-items:center;gap:8px;color:var(--texte);text-decoration:none;font-weight:500;font-size:15px;min-height:44px;white-space:nowrap}
+.compte:hover{color:var(--lumiere)}
+/* Bouton « Menu » : caché sur ordinateur, visible sur mobile (voir plus bas) */
+.burger{display:none;margin-left:auto}
+
+/* Défilé d'affiches */
+.zone-defile{background:var(--noir);padding:48px 0 64px}
+.defile{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+/* La piste contient deux fois la liste des affiches : en la décalant de -50 %,
+   la boucle paraît sans fin. Elle s'arrête au survol ou avec le bouton pause. */
+.piste{display:flex;width:max-content;padding:12px 0 8px;animation:defile 60s linear infinite}
+.piste>div{display:flex}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.defile:hover .piste,.defile:focus-within .piste,.zone-defile.en-pause .piste{animation-play-state:paused}
+.carte-film{display:flex;flex-direction:column;gap:6px;width:210px;margin-right:32px;flex:none;text-decoration:none;color:var(--texte)}
+.carte-film:hover{color:var(--texte)}
+.carte-film svg{transition:transform .25s ease,box-shadow .25s ease}
+.carte-film:hover svg,.carte-film:focus-visible svg{transform:translateY(-6px);box-shadow:0 18px 40px -12px rgba(243,199,123,.45)}
+.carte-film .t{margin-top:10px;font:600 21px var(--serif);line-height:1.15}
+.carte-film .m{font-size:14px;color:var(--doux)}
+.carte-film .p{font-size:14px;font-weight:500;color:var(--lumiere)}
+
+/* Grille horaire */
+.grille-scroll{overflow-x:auto}
+.grille{position:relative;min-width:1000px}
+.ligne-film{display:grid;grid-template-columns:260px 1fr;align-items:center;border-top:1px solid var(--trait)}
+.film-info{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 0}
+.film-info a{display:block;color:var(--texte);text-decoration:none;font:600 20px var(--serif);line-height:1.15}
+.film-info a:hover{color:var(--lumiere)}
+.film-info small{font-size:13px;color:var(--doux);display:block}
+.film-info .tag{color:var(--lumiere);font-size:12px;font-weight:500}
+.piste-h{position:relative;height:76px;background:repeating-linear-gradient(90deg,var(--trait) 0 1px,transparent 1px calc(100%/7))}
+.bloc{position:absolute;top:8px;bottom:8px;border-radius:4px;color:var(--texte);display:flex;flex-direction:column;justify-content:center;gap:1px;padding:0 10px;overflow:hidden;text-decoration:none;background:var(--vf)}
+.bloc:hover{filter:brightness(1.25);color:var(--texte)}
+.bloc.vo{background:var(--velours)}
+.bloc.passe{opacity:.38;pointer-events:none}
+.bloc b{font-size:16px;font-variant-numeric:tabular-nums}
+.bloc span{font-size:12px;color:#E2D9E4;white-space:nowrap}
+.heures{display:grid;grid-template-columns:260px 1fr;height:32px}
+.heures div{position:relative}
+.heures div span{position:absolute;white-space:nowrap;transform:translateX(-50%);font-size:13px;color:var(--doux);font-variant-numeric:tabular-nums}
+/* Ligne jaune « maintenant » qui indique l'heure actuelle sur la grille */
+.maintenant{position:absolute;top:26px;bottom:0;width:2px;background:var(--lumiere);pointer-events:none}
+.maintenant span{position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:var(--lumiere);color:#1A1206;font:700 12px var(--sans);padding:3px 7px;border-radius:3px;white-space:nowrap}
+
+/* Liste des séances */
+.liste-film{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;padding:24px 0;border-top:1px solid var(--trait)}
+.seances{display:flex;flex-wrap:wrap;gap:8px}
+.seance{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:92px;min-height:60px;padding:8px 14px;border-radius:4px;background:var(--vf);color:var(--texte);text-decoration:none}
+.seance:hover{filter:brightness(1.25);color:var(--texte)}
+.seance.vo{background:var(--velours)}
+.seance b{font-size:20px;font-variant-numeric:tabular-nums}
+.seance span{font-size:13px;color:#E2D9E4}
+.seance.passe{opacity:.38;pointer-events:none}
+
+/* Pellicule */
+.pellicule{background:var(--noir);border-radius:4px;padding:0 10px}
+/* Les trous de la pellicule sont dessinés avec un dégradé répété */
+.pellicule .trous{height:14px;background:repeating-linear-gradient(90deg,transparent 0 8px,#3A353F 8px 18px,transparent 18px 26px);background-size:26px 6px;background-repeat:repeat-x;background-position:0 50%}
+.pellicule .cases{display:flex;flex-wrap:wrap;gap:8px}
+.pellicule .seance{flex:1 1 104px;align-items:center;justify-content:center;border-radius:3px;background:#24212A;min-height:76px}
+.pellicule .seance.vo{background:#24212A;box-shadow:inset 0 -3px 0 var(--velours)}
+
+/* Fiche film */
+.fiche{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:56px;align-items:start}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.puce{border:1px solid var(--trait);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--clair)}
+.bande{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#07090E;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--doux);border:0;width:100%;cursor:pointer;font:500 15px var(--sans)}
+.bande .rond{width:72px;height:72px;border-radius:50%;border:2px solid var(--texte);display:flex;align-items:center;justify-content:center;color:var(--texte)}
+.bande:hover .rond{border-color:var(--lumiere);color:var(--lumiere)}
+
+/* Réservation */
+.etapes{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-wrap:wrap;gap:12px 36px;border-bottom:1px solid var(--trait)}
+.etapes li{display:flex;align-items:baseline;gap:8px;color:var(--doux);font-size:15px;padding-bottom:10px;border-bottom:2px solid transparent}
+.etapes li b{font:700 15px var(--serif)}
+.etapes li[aria-current="step"]{color:var(--texte);font-weight:600;border-bottom-color:var(--lumiere)}
+.etapes li[aria-current="step"] b{color:var(--lumiere)}
+.resa{display:flex;flex-wrap:wrap;align-items:flex-start;gap:40px}
+.resa-salle{flex:2 1 660px;min-width:0}
+.resa-billet{flex:1 1 340px;color:var(--encre);position:sticky;top:96px}
+.plan-scroll{overflow-x:auto}
+.plan{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:700px;padding-bottom:8px}
+.ecran{position:relative;width:82%;margin-bottom:28px}
+.ecran .barre{height:6px;border-radius:50% 50% 0 0/100% 100% 0 0;background:#F4EEF6;box-shadow:0 0 24px 4px rgba(243,199,123,.35)}
+.ecran .halo{height:60px;margin:0 6%;background:radial-gradient(ellipse 60% 100% at 50% 0,rgba(244,238,246,.12),transparent 70%)}
+.ecran p{position:absolute;top:14px;left:0;right:0;margin:0;text-align:center;font:italic 400 16px var(--serif);color:var(--doux)}
+/* Plan de salle : rangs, allées et sièges (libre = velours, choisi = lumière, pris = gris) */
+.rang{display:flex;align-items:center;gap:3px}
+.rang .l{width:24px;text-align:center;font-weight:600;font-size:14px;color:var(--doux)}
+.rang .allee{width:30px;flex:none}
+.siege{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;border-radius:6px;cursor:pointer;color:var(--velours)}
+.siege:hover:not([disabled]) svg{transform:translateY(-2px)}
+.siege svg{transition:transform .15s}
+.siege[aria-pressed="true"]{color:var(--lumiere)}
+.siege[disabled]{color:var(--occupe);cursor:not-allowed}
+/* Billet en papier : haut, perforation (demi-cercles découpés), bas, code-barres */
+.billet-haut{background:var(--papier);border-radius:8px 8px 0 0;padding:26px 26px 18px}
+.perfo{position:relative;height:18px;background:radial-gradient(circle 9px at 0 50%,transparent 97%,var(--papier)) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 97%,var(--papier)) right/51% 100% no-repeat}
+.perfo::after{content:"";position:absolute;left:16px;right:16px;top:50%;border-top:2px dashed #CDBFA8}
+.billet-bas{background:var(--papier);border-radius:0 0 8px 8px;padding:6px 26px 26px}
+.billet-bas .btn{width:100%;background:var(--encre);color:var(--papier);min-height:56px;font-size:17px}
+.billet-bas .btn:hover{background:#3A332B}
+.billet-bas .btn[disabled]{background:#CFC4B2;color:#7A6F63}
+.petit{margin:0;font-size:13px;color:var(--encre-doux)}
+.grand{margin:0;font:800 34px var(--serif);line-height:1.05}
+.compteur{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #DDD3C3}
+.compteur p{margin:0}
+.compteur .moins,.compteur .plus{width:44px;height:44px;border-radius:50%;border:1px solid #CFC4B2;background:transparent;color:var(--encre);font:500 20px var(--sans);cursor:pointer}
+.compteur button[disabled]{opacity:.35;cursor:not-allowed}
+.code-barres{height:34px;margin-top:20px;background:repeating-linear-gradient(90deg,#1E1A16 0 2px,transparent 2px 4px,#1E1A16 4px 5px,transparent 5px 8px,#1E1A16 8px 11px,transparent 11px 13px);opacity:.85}
+.avertissement{margin:12px 0 0;font-size:14px;color:#8A3B2B;text-align:center;min-height:21px}
+
+/* Formulaires, cartes simples */
+.panneau{background:var(--surface);border:1px solid var(--trait);border-radius:10px;padding:32px}
+.form-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.note-demo{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--clair);background:#211D26;border-radius:6px;padding:12px 14px}
+.message-ok{background:#1E2A22;color:#CFEBD7;border-radius:6px;padding:14px 16px;font-weight:500}
+
+/* Franco-allemand */
+.fa{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center}
+.fa figure{margin:0;flex:1;display:flex;flex-direction:column;gap:12px}
+.fa figcaption{font-size:14px;color:var(--doux)}
+.fa figcaption a{color:var(--texte)}
+.rhin{width:2px;background:repeating-linear-gradient(180deg,#2D5568 0 10px,transparent 10px 18px)}
+
+/* Prochainement */
+.grille-affiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:40px 32px}
+.prochain{display:flex;flex-direction:column;gap:8px}
+.prochain h3{margin:12px 0 0;font:600 24px var(--serif);line-height:1.1}
+.prochain p{margin:0}
+
+/* Tarifs */
+.tarifs{display:flex;flex-wrap:wrap;gap:24px 64px}
+.tarifs p{margin:0}
+.tarifs .n{display:block;font-size:15px;color:var(--doux)}
+.tarifs .v{font:700 34px var(--serif)}
+
+/* Générique de fin */
+.generique{background:var(--noir);padding:96px 40px 56px}
+.generique .in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.credit{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:baseline}
+.credit span:first-child{text-align:right;font-size:14px;color:var(--doux)}
+.credit span:last-child{font:500 18px var(--serif)}
+.fin{margin:64px 0 0;text-align:center;font-family:var(--serif);font-style:italic;font-weight:500;font-size:64px;line-height:1}
+.fin span{color:var(--doux);font-size:40px}
+.liens-pied{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:48px;font-size:15px}
+.liens-pied a{color:var(--doux)}
+
+/* Fenêtre bande-annonce */
+dialog{border:0;padding:0;background:transparent;max-width:min(960px,92vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog .cadre{aspect-ratio:16/9;background:#07090E;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--doux);text-align:center;padding:24px}
+dialog .fermer{position:absolute;top:-52px;right:0}
+
+
+/* ========== 5. Adaptations ==========
+   Animations coupées si la personne a demandé « réduire les animations » dans son système. */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .piste{animation:none}.defile{overflow-x:auto}
+  .carte-film svg,.siege svg{transition:none}
+}
+/* Écrans de 900 px ou moins (tablettes, téléphones) : menu repliable, une seule colonne */
+@media (max-width: 900px){
+  .wrap{padding:0 20px}
+  .burger{display:inline-flex}
+  .entete .wrap{flex-wrap:wrap}
+  .nav,.langues,.compte{display:none}
+  .entete.ouvert .nav{display:flex;flex-direction:column;width:100%;order:3;gap:0}
+  .entete.ouvert .nav a{padding:12px 0;border-bottom:1px solid var(--trait)}
+  .entete.ouvert .langues,.entete.ouvert .compte{display:flex;order:4}
+  .fiche{grid-template-columns:1fr}
+  .fiche .affiche-grande{max-width:280px}
+  .resa-billet{position:static}
+  .credit{grid-template-columns:1fr;gap:2px;text-align:center}
+  .credit span:first-child{text-align:center}
+  .section{padding:56px 0}
+  .generique{padding:72px 20px 48px}
+}
+/* Impression du billet : on cache l'en-tête, le pied de page et les boutons */
+@media print{
+  .entete,.generique,.no-print{display:none!important}
+  body{background:#fff}
+}
