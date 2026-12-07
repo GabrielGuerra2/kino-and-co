@@ -11,6 +11,8 @@
   --noir:#000;--salle:#100E13;--surface:#1B1820;--trait:#2E2A33;--texte:#EEE9F0;--doux:#A9A0AC;--clair:#D8D0DA;
   --lumiere:#F3C77B;--velours:#8C1A2B;--sous-titre:#F7DC6F;--papier:#EFE6D6;--encre:#1E1A16;--encre-doux:#6B6157;
   --vf:#2E2A35;--occupe:#3A3540;
+  /* Velours clair : contour des sièges libres et places fauteuil (contraste 4:1 sur le fond, au lieu de 2,1:1) */
+  --velours-clair:#C4475C;
   --serif:'Bodoni Moda','Didot',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;
 }
 
@@ -170,6 +172,10 @@ img,svg{display:block}
 .siege{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;border-radius:6px;cursor:pointer;color:var(--velours)}
 .siege:hover:not([disabled]) svg{transform:translateY(-2px)}
 .siege svg{transition:transform .15s}
+/* Contour clair des sièges libres, pour bien les voir et les distinguer des sièges pris */
+.siege .contour{stroke:var(--velours-clair);stroke-width:1.5}
+/* Emplacement pour fauteuil roulant (rang H, aux extrémités) */
+.siege.pmr{color:var(--velours-clair)}
 .siege[aria-pressed="true"]{color:var(--lumiere)}
 .siege[disabled]{color:var(--occupe);cursor:not-allowed}
 /* Billet en papier : haut, perforation (demi-cercles découpés), bas, code-barres */
@@ -224,6 +230,8 @@ img,svg{display:block}
 .fin span{color:var(--doux);font-size:40px}
 .liens-pied{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:48px;font-size:15px}
 .liens-pied a{color:var(--doux)}
+/* Parties de la page Infos atteintes depuis le pied de page : on laisse la place de l'en-tête collant */
+#acces,#contact{scroll-margin-top:96px}
 
 /* Fenêtre bande-annonce */
 /* overflow:visible : sinon la fenêtre coupe le bouton « Fermer », placé au-dessus d'elle */
@@ -238,6 +246,8 @@ dialog .fermer{position:absolute;top:-52px;right:0}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .piste{animation:none}.defile{overflow-x:auto}
+  /* Sans animation, la 2e copie des affiches (qui sert à la boucle) et le bouton pause sont inutiles */
+  .piste>div[aria-hidden="true"],.zone-defile [data-action="pause"]{display:none}
   .carte-film svg,.siege svg{transition:none}
 }
 /* Écrans de 900 px ou moins (tablettes, téléphones) : menu repliable, une seule colonne */
