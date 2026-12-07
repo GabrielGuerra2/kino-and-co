@@ -47,7 +47,7 @@ img,svg{display:block}
 .btn-contour{background:transparent;color:var(--texte);border:1px solid var(--trait)}
 .btn-contour:hover{background:var(--surface);color:var(--texte)}
 .pilule{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--trait);border-radius:999px;padding:10px 16px;min-height:44px;font:500 15px var(--sans);color:var(--texte);background:transparent;cursor:pointer}
-/* Onglets (jours du programme, connexion / inscription) */
+/* Onglets (jours du programme, pages de l'admin) */
 .onglets{display:flex;gap:28px;overflow-x:auto;border-bottom:1px solid var(--trait);scrollbar-width:none}
 .onglet{border:0;background:transparent;color:var(--doux);font:500 16px var(--sans);padding:10px 2px;min-height:44px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
 .onglet[aria-selected="true"]{color:var(--texte);font-weight:600;border-bottom-color:var(--lumiere)}
@@ -79,8 +79,6 @@ img,svg{display:block}
 .langues{display:flex;gap:4px}
 .langues button{border:1px solid transparent;background:transparent;color:var(--doux);border-radius:4px;padding:6px 10px;min-height:44px;font:500 14px var(--sans);cursor:pointer}
 .langues button[aria-pressed="true"]{border-color:var(--texte);color:var(--texte);font-weight:600}
-.compte{display:flex;align-items:center;gap:8px;color:var(--texte);text-decoration:none;font-weight:500;font-size:15px;min-height:44px;white-space:nowrap}
-.compte:hover{color:var(--lumiere)}
 /* Bouton « Menu » : caché sur ordinateur, visible sur mobile (voir plus bas) */
 .burger{display:none;margin-left:auto}
 
@@ -273,11 +271,11 @@ dialog .fermer{position:absolute;top:-52px;right:0}
   .wrap{padding:0 20px}
   .burger{display:inline-flex}
   .entete .wrap{flex-wrap:wrap}
-  .nav,.langues,.compte{display:none}
+  .nav,.langues{display:none}
   /* flex:0 0 100% : le menu ouvert prend toute la largeur (avant, « flex:1 » le rendait étroit et les langues se mettaient à côté) */
   .entete.ouvert .nav{display:flex;flex-direction:column;width:100%;flex:0 0 100%;order:3;gap:0}
   .entete.ouvert .nav a{padding:12px 0;border-bottom:1px solid var(--trait)}
-  .entete.ouvert .langues,.entete.ouvert .compte{display:flex;order:4}
+  .entete.ouvert .langues{display:flex;order:4}
   .fiche{grid-template-columns:1fr}
   .fiche .affiche-grande{max-width:280px}
   .resa-billet{position:static}

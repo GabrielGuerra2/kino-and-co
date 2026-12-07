@@ -48,7 +48,7 @@ let lang = store.get("lang","fr");
 if (lang!=="fr" && lang!=="de") lang = "fr";
 const T = {
 fr:{
-menu:"Menu",nav_prog:"Programme",nav_next:"Prochainement",nav_tarifs:"Tarifs",nav_infos:"Infos pratiques",nav_compte:"Mon compte",
+menu:"Menu",nav_prog:"Programme",nav_next:"Prochainement",nav_tarifs:"Tarifs",nav_infos:"Infos pratiques",
 aff1:"À l'affiche",aff2:"cette semaine",aff_sub:"Choisissez un film pour voir ses séances et réserver. Survolez la liste pour l'arrêter.",
 pause:"Arrêter le défilement",reprendre:"Reprendre le défilement",tout_prog:"Tout le programme",
 next_at:"Prochaine séance à {t}",next_tomorrow:"Prochaine séance demain",
@@ -74,10 +74,8 @@ paiement:"Paiement",nom:"Nom et prénom",email:"Adresse e-mail",email_aide:"Votr
 demo_paiement:"Démonstration : aucun paiement réel n'est effectué. Tapez par exemple 4242 4242 4242 4242.",payer:"Payer {x}",
 err_nom:"Indiquez votre nom.",err_email:"Indiquez une adresse e-mail valide.",err_carte:"Le numéro de carte doit contenir 16 chiffres.",err_exp:"Format attendu : MM/AA.",err_cvc:"Le code contient 3 chiffres.",
 pas_resa:"Aucune réservation en cours.",retour_places:"Modifier mes places",recap:"Récapitulatif",
-c_reserve:"C'est réservé !",c_txt:"Montrez ce billet à l'entrée de la salle. Une copie a été envoyée à {e}.",code:"Code de réservation",imprimer:"Imprimer le billet",mes_resa:"Voir mes réservations",billet_inconnu:"Billet introuvable.",
-connexion:"Connexion",inscription:"Créer un compte",mdp:"Mot de passe",se_connecter:"Se connecter",creer:"Créer mon compte",bonjour:"Bonjour {n}",deconnexion:"Se déconnecter",
-liste_resa:"Mes réservations",aucune_resa:"Vous n'avez pas encore de réservation.",annuler_resa:"Annuler la réservation",annulee:"Réservation annulée : les places sont de nouveau libres.",
-demo_compte:"Démonstration : le compte et les réservations sont enregistrés seulement dans ce navigateur.",voir_billet:"Voir le billet",compte_sub:"Retrouvez vos billets et gérez vos réservations.",
+c_reserve:"C'est réservé !",c_txt:"Montrez ce billet à l'entrée de la salle. Une copie a été envoyée à {e}.",code:"Code de réservation",imprimer:"Imprimer le billet",billet_inconnu:"Billet introuvable.",
+annuler_resa:"Annuler la réservation",annulee:"Réservation annulée : les places sont de nouveau libres.",
 infos:"Infos pratiques",adresse:"Adresse",horaires:"Horaires",horaires_txt:"La caisse ouvre 30 minutes avant la première séance et ferme après la dernière.",acces:"Accès",acces_txt:"Tram D, arrêt Port du Rhin, puis 5 minutes à pied. Depuis Kehl, même ligne en direction de Strasbourg.",
 access:"Accessibilité",access_txt:"Chaque salle a deux emplacements pour fauteuil roulant, au dernier rang (H), à gauche et à droite. Vous pouvez les choisir directement sur le plan de salle au moment de réserver.",
 ecrire:"Nous écrire",message:"Message",envoyer:"Envoyer le message",envoye:"Merci, votre message a bien été envoyé.",
@@ -86,13 +84,13 @@ contact:"Contact",acces_horaires:"Accès et horaires",mentions:"Mentions légale
 g_drame:"Drame",g_sf:"Science-fiction",g_comdram:"Comédie dramatique",g_comedie:"Comédie",g_thriller:"Thriller",g_horreur:"Horreur",g_animation:"Animation",g_aventure:"Aventure",
 a_tp:"Tous publics",a_16:"Interdit aux moins de 16 ans",a_6:"Dès 6 ans",a_12:"Déconseillé aux moins de 12 ans",film_fr:"Film français",film_de:"Film allemand",
 aller_contenu:"Aller au contenu",nav_aria:"Navigation principale",next_day:"Prochaine séance le {d}",place_1:"{n} place",place_n:"{n} places",
-repartir_1:"Choisissez un tarif pour votre place.",err_exp_passe:"Cette carte est expirée.",err_msg:"Écrivez votre message.",err_mdp:"Le mot de passe doit contenir au moins 6 caractères.",
+repartir_1:"Choisissez un tarif pour votre place.",err_exp_passe:"Cette carte est expirée.",err_msg:"Écrivez votre message.",
 conflit:"Certaines de vos places viennent d'être réservées par quelqu'un d'autre. Choisissez-en d'autres.",
 garde_info:"Vos places seront gardées 10 minutes.",garde_reste:"Places gardées pour vous encore {t}",expire:"Le temps est écoulé : vos places ont été libérées. Choisissez-les à nouveau.",
 pmr_libre:"Place {s} pour fauteuil roulant, libre",pmr_choisie:"Place {s} pour fauteuil roulant, choisie",pmr_prise:"Place {s} pour fauteuil roulant, déjà réservée",pmr_legende:"Place pour fauteuil roulant",
 ml_fictif_t:"Un cinéma imaginaire",ml_fictif:"Kino & Co n'existe pas : ce site a été réalisé dans le cadre d'un projet scolaire franco-allemand. Les séances, les prix et l'adresse sont des exemples ; les films, eux, existent vraiment. Aucune place n'est vraiment vendue et aucun paiement n'est effectué.",
 ml_editeur_t:"Qui a fait ce site ?",ml_editeur:"Le site a été conçu par une classe française (design, pages, programmation) et une classe allemande (base de données). Leurs noms figurent dans le générique, en bas de chaque page.",
-ml_donnees_t:"Vos données",ml_donnees:"Ce site n'enregistre vos informations sur aucun serveur : votre compte, vos réservations et votre choix de langue restent uniquement dans ce navigateur. Seules les polices de caractères sont chargées depuis les serveurs de Google Fonts. Vous pouvez tout effacer à tout moment.",
+ml_donnees_t:"Vos données",ml_donnees:"Ce site n'enregistre vos informations sur aucun serveur : vos réservations, vos messages et votre choix de langue restent uniquement dans ce navigateur. Seules les polices de caractères sont chargées depuis les serveurs de Google Fonts. Vous pouvez tout effacer à tout moment.",
 ml_effacer:"Effacer mes données de ce navigateur",ml_efface:"Vos données ont été effacées de ce navigateur.",
 ml_credits_t:"Crédits",ml_credits:"Polices Bodoni Moda et Schibsted Grotesk (Google Fonts, licence SIL Open Font License). Affiches : affiches typographiques créées pour le site à partir du titre, de la réalisation et de l'année, sans aucune image protégée. Résumés des films : écrits pour le site.",
 ml_heberg_t:"Hébergement",ml_heberg:"Le site n'est pas encore publié sur Internet. L'hébergeur sera indiqué ici au moment de la mise en ligne.",
@@ -118,7 +116,7 @@ adm_aucune_resa:"Aucune réservation pour l'instant.",adm_film_suppr:"(film supp
 adm_seances_n:"{n} séances par jour",adm_seance_1:"1 séance par jour",adm_tous_jours:"tous les jours",g_musical:"Comédie musicale",film_autre:"Film étranger"
 },
 de:{
-menu:"Menü",nav_prog:"Programm",nav_next:"Demnächst",nav_tarifs:"Preise",nav_infos:"Praktische Infos",nav_compte:"Mein Konto",
+menu:"Menü",nav_prog:"Programm",nav_next:"Demnächst",nav_tarifs:"Preise",nav_infos:"Praktische Infos",
 aff1:"Jetzt im Kino",aff2:"diese Woche",aff_sub:"Wählen Sie einen Film, um die Vorstellungen zu sehen und zu reservieren. Fahren Sie mit der Maus darüber, um die Liste anzuhalten.",
 pause:"Laufband anhalten",reprendre:"Laufband fortsetzen",tout_prog:"Ganzes Programm",
 next_at:"Nächste Vorstellung um {t}",next_tomorrow:"Nächste Vorstellung morgen",
@@ -144,10 +142,8 @@ paiement:"Bezahlung",nom:"Vor- und Nachname",email:"E-Mail-Adresse",email_aide:"
 demo_paiement:"Demo: Es wird keine echte Zahlung durchgeführt. Geben Sie zum Beispiel 4242 4242 4242 4242 ein.",payer:"{x} bezahlen",
 err_nom:"Bitte geben Sie Ihren Namen an.",err_email:"Bitte geben Sie eine gültige E-Mail-Adresse an.",err_carte:"Die Kartennummer muss 16 Ziffern haben.",err_exp:"Erwartetes Format: MM/JJ.",err_cvc:"Der Code hat 3 Ziffern.",
 pas_resa:"Keine laufende Reservierung.",retour_places:"Plätze ändern",recap:"Übersicht",
-c_reserve:"Reserviert!",c_txt:"Zeigen Sie dieses Ticket am Eingang des Saals. Eine Kopie wurde an {e} geschickt.",code:"Reservierungscode",imprimer:"Ticket drucken",mes_resa:"Meine Reservierungen",billet_inconnu:"Ticket nicht gefunden.",
-connexion:"Anmelden",inscription:"Konto erstellen",mdp:"Passwort",se_connecter:"Anmelden",creer:"Konto erstellen",bonjour:"Hallo {n}",deconnexion:"Abmelden",
-liste_resa:"Meine Reservierungen",aucune_resa:"Sie haben noch keine Reservierung.",annuler_resa:"Reservierung stornieren",annulee:"Reservierung storniert: Die Plätze sind wieder frei.",
-demo_compte:"Demo: Konto und Reservierungen werden nur in diesem Browser gespeichert.",voir_billet:"Ticket ansehen",compte_sub:"Hier finden Sie Ihre Tickets und verwalten Ihre Reservierungen.",
+c_reserve:"Reserviert!",c_txt:"Zeigen Sie dieses Ticket am Eingang des Saals. Eine Kopie wurde an {e} geschickt.",code:"Reservierungscode",imprimer:"Ticket drucken",billet_inconnu:"Ticket nicht gefunden.",
+annuler_resa:"Reservierung stornieren",annulee:"Reservierung storniert: Die Plätze sind wieder frei.",
 infos:"Praktische Infos",adresse:"Adresse",horaires:"Öffnungszeiten",horaires_txt:"Die Kasse öffnet 30 Minuten vor der ersten Vorstellung und schließt nach der letzten.",acces:"Anfahrt",acces_txt:"Straßenbahn D, Haltestelle Port du Rhin, dann 5 Minuten zu Fuß. Von Kehl aus mit derselben Linie Richtung Straßburg.",
 access:"Barrierefreiheit",access_txt:"Jeder Saal hat zwei Rollstuhlplätze in der letzten Reihe (H), links und rechts. Sie können sie bei der Reservierung direkt im Saalplan auswählen.",
 ecrire:"Schreiben Sie uns",message:"Nachricht",envoyer:"Nachricht senden",envoye:"Danke, Ihre Nachricht wurde gesendet.",
@@ -156,13 +152,13 @@ contact:"Kontakt",acces_horaires:"Anfahrt und Öffnungszeiten",mentions:"Impress
 g_drame:"Drama",g_sf:"Science-Fiction",g_comdram:"Tragikomödie",g_comedie:"Komödie",g_thriller:"Thriller",g_horreur:"Horror",g_animation:"Animation",g_aventure:"Abenteuer",
 a_tp:"Ohne Altersbeschränkung",a_16:"Ab 16 Jahren",a_6:"Ab 6 Jahren",a_12:"Ab 12 Jahren",film_fr:"Französischer Film",film_de:"Deutscher Film",
 aller_contenu:"Zum Inhalt springen",nav_aria:"Hauptnavigation",next_day:"Nächste Vorstellung am {d}",place_1:"{n} Platz",place_n:"{n} Plätze",
-repartir_1:"Wählen Sie einen Tarif für Ihren Platz.",err_exp_passe:"Diese Karte ist abgelaufen.",err_msg:"Bitte schreiben Sie Ihre Nachricht.",err_mdp:"Das Passwort muss mindestens 6 Zeichen haben.",
+repartir_1:"Wählen Sie einen Tarif für Ihren Platz.",err_exp_passe:"Diese Karte ist abgelaufen.",err_msg:"Bitte schreiben Sie Ihre Nachricht.",
 conflit:"Einige Ihrer Plätze wurden gerade von jemand anderem reserviert. Bitte wählen Sie andere.",
 garde_info:"Ihre Plätze werden 10 Minuten für Sie reserviert.",garde_reste:"Ihre Plätze sind noch {t} für Sie reserviert",expire:"Die Zeit ist abgelaufen: Ihre Plätze wurden freigegeben. Bitte wählen Sie sie erneut.",
 pmr_libre:"Rollstuhlplatz {s}, frei",pmr_choisie:"Rollstuhlplatz {s}, gewählt",pmr_prise:"Rollstuhlplatz {s}, bereits reserviert",pmr_legende:"Rollstuhlplatz",
 ml_fictif_t:"Ein erfundenes Kino",ml_fictif:"Kino & Co gibt es nicht wirklich: Diese Website ist im Rahmen eines deutsch-französischen Schulprojekts entstanden. Vorstellungen, Preise und Adresse sind Beispiele; die Filme gibt es wirklich. Es werden keine echten Plätze verkauft und keine Zahlungen ausgeführt.",
 ml_editeur_t:"Wer hat diese Website gemacht?",ml_editeur:"Die Website wurde von einer französischen Klasse (Design, Seiten, Programmierung) und einer deutschen Klasse (Datenbank) entwickelt. Ihre Namen stehen im Abspann unten auf jeder Seite.",
-ml_donnees_t:"Ihre Daten",ml_donnees:"Diese Website speichert Ihre Angaben auf keinem Server: Ihr Konto, Ihre Reservierungen und Ihre Sprachwahl bleiben nur in diesem Browser. Nur die Schriftarten werden von den Servern von Google Fonts geladen. Sie können alles jederzeit löschen.",
+ml_donnees_t:"Ihre Daten",ml_donnees:"Diese Website speichert Ihre Angaben auf keinem Server: Ihre Reservierungen, Ihre Nachrichten und Ihre Sprachwahl bleiben nur in diesem Browser. Nur die Schriftarten werden von den Servern von Google Fonts geladen. Sie können alles jederzeit löschen.",
 ml_effacer:"Meine Daten in diesem Browser löschen",ml_efface:"Ihre Daten wurden aus diesem Browser gelöscht.",
 ml_credits_t:"Quellen",ml_credits:"Schriften Bodoni Moda und Schibsted Grotesk (Google Fonts, Lizenz SIL Open Font License). Plakate: typografische Plakate, für die Website aus Titel, Regie und Jahr gestaltet, ohne geschützte Bilder. Filmbeschreibungen: für die Website geschrieben.",
 ml_heberg_t:"Hosting",ml_heberg:"Die Website ist noch nicht im Internet veröffentlicht. Der Hosting-Anbieter wird hier angegeben, sobald sie online ist.",
@@ -409,8 +405,8 @@ const ICONE_PLAY = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 
 
 /* ---------- Morceaux réutilisés ---------- */
 /* État de l'affichage : jour choisi, filtres, vue grille ou liste (liste par défaut sur mobile),
-   défilement en pause ou non, onglet de la page compte. */
-const etat = { jourProg:0, genre:"tous", version:"toutes", vue:(window.matchMedia&&matchMedia("(max-width: 900px)").matches)?"liste":"grille", jourFilm:0, pause:false, onglet:"connexion" };
+   défilement en pause ou non. */
+const etat = { jourProg:0, genre:"tous", version:"toutes", vue:(window.matchMedia&&matchMedia("(max-width: 900px)").matches)?"liste":"grille", jourFilm:0, pause:false };
 
 /* Bandeau de l'accueil avec les affiches qui défilent */
 function defile(){
@@ -630,11 +626,10 @@ pages.paiement = () => {
   if (estPassee(s)) return pageMessage(t("seance_inconnue"));
   const f = s.film, total = totalDe(b.tarifs);
   const ch = (id, label, type, extra, aide, err) => '<div class="champ" id="c-'+id+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" '+extra+' aria-describedby="e-'+id+(aide?' a-'+id:'')+'">'+(aide?'<span class="aide" id="a-'+id+'">'+aide+'</span>':'')+'<span class="erreur" id="e-'+id+'">'+err+'</span></div>';
-  const u = store.get("utilisateur", null);
   return '<section class="section" style="padding-top:32px"><div class="wrap">'+etapes(2)+
   '<div class="resa"><div class="resa-salle"><h1 class="titre-section" tabindex="-1" style="margin-bottom:28px">'+t("paiement")+'</h1>'+
    '<form id="form-paiement" class="panneau" novalidate style="display:flex;flex-direction:column;gap:20px">'+
-   '<div class="form-grille">'+ch("nom",t("nom"),"text",'autocomplete="name" value="'+esc(u?u.nom:"")+'"',"",t("err_nom"))+ch("email",t("email"),"email",'autocomplete="email" value="'+esc(u?u.email:"")+'"',t("email_aide"),t("err_email"))+'</div>'+
+   '<div class="form-grille">'+ch("nom",t("nom"),"text",'autocomplete="name" value=""',"",t("err_nom"))+ch("email",t("email"),"email",'autocomplete="email" value=""',t("email_aide"),t("err_email"))+'</div>'+
    ch("carte",t("carte"),"text",'inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242"',"",t("err_carte"))+
    '<div class="form-grille">'+ch("exp",t("exp"),"text",'inputmode="numeric" autocomplete="cc-exp" placeholder="12/28"',"",t("err_exp"))+ch("cvc",t("cvc"),"text",'inputmode="numeric" autocomplete="cc-csc" placeholder="123"',"",t("err_cvc"))+'</div>'+
    '<p class="note-demo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>'+t("demo_paiement")+'</p>'+
@@ -657,7 +652,7 @@ pages.billet = (code) => {
   if (!f) return pageMessage(t("billet_inconnu"));
   return '<section class="section" style="padding-top:32px"><div class="wrap"><div class="no-print">'+etapes(3)+'</div>'+
   '<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start"><div style="flex:1 1 360px"><h1 class="titre-page" tabindex="-1">'+t("c_reserve")+'</h1><p class="sous" style="font-size:19px;color:var(--clair)">'+t("c_txt",{e:esc(r.email)})+'</p>'+
-  '<div class="no-print" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><button type="button" class="btn" data-action="imprimer">'+t("imprimer")+'</button><a href="#/compte" class="btn btn-contour">'+t("mes_resa")+'</a><a href="#/programme" class="btn btn-contour">'+t("retour_prog")+'</a></div></div>'+
+  '<div class="no-print" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><button type="button" class="btn" data-action="imprimer">'+t("imprimer")+'</button><a href="#/programme" class="btn btn-contour">'+t("retour_prog")+'</a></div></div>'+
   '<div style="flex:0 1 400px;color:var(--encre)"><div class="billet-haut"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 26px var(--serif)">Kino <em style="font-weight:400">&amp;</em> Co</span><span class="petit">'+t("e_billet")+'</span></div>'+
    '<p style="margin:18px 0 0;font:700 italic 28px var(--serif);line-height:1.1">'+esc(f.titre)+'</p><p class="petit" style="font-size:15px;margin-top:6px">'+dateLongue(s.jour)+', '+s.heure+'</p>'+
    '<div style="display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px"><div><p class="petit">'+t("salle")+'</p><p class="grand">'+f.salle+'</p></div><div><p class="petit">'+t("places")+'</p><p class="grand" style="font-size:'+(r.places.length>3?"22px":"34px")+'">'+triPlaces(r.places).join(", ")+'</p></div></div></div>'+
@@ -687,34 +682,6 @@ pages.infos = () => '<section class="section"><div class="wrap"><h1 class="titre
   '<div class="form-grille"><div class="champ" id="c-cnom"><label for="cnom">'+t("nom")+'</label><input id="cnom" autocomplete="name" aria-describedby="e-cnom"><span class="erreur" id="e-cnom">'+t("err_nom")+'</span></div><div class="champ" id="c-cmail"><label for="cmail">'+t("email")+'</label><input id="cmail" type="email" autocomplete="email" aria-describedby="e-cmail"><span class="erreur" id="e-cmail">'+t("err_email")+'</span></div></div>'+
   '<div class="champ" id="c-cmsg"><label for="cmsg">'+t("message")+'</label><textarea id="cmsg" rows="5" aria-describedby="e-cmsg"></textarea><span class="erreur" id="e-cmsg">'+t("err_msg")+'</span></div><div id="contact-ok" aria-live="polite"></div><div><button type="submit" class="btn">'+t("envoyer")+'</button></div></form></div></div></section>';
 
-/* Compte : sans utilisateur connecté = formulaire de connexion / inscription,
-   sinon = liste de ses réservations avec bouton d'annulation. (Simulé : rien n'est vérifié.) */
-pages.compte = () => {
-  const u = store.get("utilisateur", null);
-  if (!u){
-    const conn = etat.onglet==="connexion";
-    return '<section class="section"><div class="wrap" style="max-width:640px"><h1 class="titre-page" tabindex="-1">'+t("nav_compte")+'</h1><p class="sous" style="margin-bottom:32px">'+t("compte_sub")+'</p>'+
-    '<div class="onglets" role="tablist" style="margin-bottom:24px"><button type="button" role="tab" class="onglet" id="onglet-connexion" aria-controls="form-compte" tabindex="'+(conn?0:-1)+'" data-action="onglet-compte" data-v="connexion" aria-selected="'+conn+'">'+t("connexion")+'</button><button type="button" role="tab" class="onglet" id="onglet-inscription" aria-controls="form-compte" tabindex="'+(conn?-1:0)+'" data-action="onglet-compte" data-v="inscription" aria-selected="'+(!conn)+'">'+t("inscription")+'</button></div>'+
-    '<form id="form-compte" role="tabpanel" aria-labelledby="onglet-'+(conn?"connexion":"inscription")+'" class="panneau" novalidate style="display:flex;flex-direction:column;gap:20px">'+
-    (conn?'':'<div class="champ" id="c-unom"><label for="unom">'+t("nom")+'</label><input id="unom" autocomplete="name" aria-describedby="e-unom"><span class="erreur" id="e-unom">'+t("err_nom")+'</span></div>')+
-    '<div class="champ" id="c-umail"><label for="umail">'+t("email")+'</label><input id="umail" type="email" autocomplete="email" aria-describedby="e-umail"><span class="erreur" id="e-umail">'+t("err_email")+'</span></div>'+
-    '<div class="champ" id="c-umdp"><label for="umdp">'+t("mdp")+'</label><input id="umdp" type="password" autocomplete="'+(conn?"current-password":"new-password")+'" aria-describedby="e-umdp"><span class="erreur" id="e-umdp">'+t("err_mdp")+'</span></div>'+
-    '<p class="note-demo">'+t("demo_compte")+'</p><div><button type="submit" class="btn">'+(conn?t("se_connecter"):t("creer"))+'</button></div></form></div></section>';
-  }
-  /* Seulement les réservations de la personne connectée (avant, on voyait celles de tous les comptes du navigateur) */
-  const moi = u.email.toLowerCase();
-  const rs = reservations().filter(r => String(r.client || r.email).toLowerCase() === moi && film(r.seance.split("_")[0])).reverse();
-  return '<section class="section"><div class="wrap"><div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div><h1 class="titre-page" tabindex="-1">'+t("bonjour",{n:esc(u.nom.split(" ")[0])})+'</h1><p class="sous">'+esc(u.email)+'</p></div><button type="button" class="btn btn-contour" data-action="deconnexion">'+t("deconnexion")+'</button></div>'+
-  '<h2 class="titre-section" style="font-size:36px;margin:56px 0 8px">'+t("liste_resa")+'</h2><div id="compte-msg" aria-live="polite"></div>'+
-  (rs.length ? rs.map(r => {
-    const f = film(r.seance.split("_")[0]); const jr = parseYmd(r.seance.split("_")[1]); const h = r.seance.split("_")[2].replace(/(\d\d)(\d\d)/,"$1:$2");
-    const passee = new Date(jr.getFullYear(), jr.getMonth(), jr.getDate(), +h.slice(0,2), +h.slice(3)) < new Date();
-    return '<article class="liste-film"><div style="width:64px;flex:none">'+affiche(f,"64px",false,false)+'</div><div style="flex:1 1 280px"><h3 style="margin:0;font:600 24px var(--serif)">'+esc(f.titre)+'</h3><p style="margin:4px 0 0;color:var(--clair)">'+dateLongue(jr)+', '+h+', '+minus(t("salle_n",{n:f.salle}))+'</p><p style="margin:2px 0 0;color:var(--doux);font-size:15px">'+t("places")+' '+triPlaces(r.places).join(", ")+' · '+euros(r.total)+' · '+esc(r.code)+'</p></div><div style="display:flex;flex-wrap:wrap;gap:10px"><a href="#/billet/'+esc(r.code)+'" class="btn">'+t("voir_billet")+'</a>'+
-     /* On ne peut plus annuler une séance déjà commencée */
-     (passee ? '' : '<button type="button" class="btn btn-contour" data-action="annuler" data-code="'+esc(r.code)+'">'+t("annuler_resa")+'</button>')+'</div></article>';
-  }).join("") : '<p class="sous">'+t("aucune_resa")+' <a href="#/programme">'+t("tout_prog")+'</a></p>')+
-  '<p class="note-demo" style="margin-top:32px">'+t("demo_compte")+'</p></div></section>';
-};
 
 /* Page avec un simple message (film introuvable, page inconnue...) */
 /* Mentions légales / Impressum : site fictif, auteurs, données personnelles (avec bouton pour tout effacer), crédits */
@@ -910,9 +877,9 @@ function afficher(garderFocus){
   app.innerHTML = fn ? fn(r.arg, r.arg2) : pageMessage(t("introuvable"));
   /* Noms des classes dans le générique (modifiables dans l'admin) */
   $("#credit-fr").textContent = SITE.credits.fr; $("#credit-de").textContent = SITE.credits.de;
-  $$(".nav a, .compte").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav===r.nom || (r.nom==="film"&&a.dataset.nav==="programme")));
+  $$(".nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav===r.nom || (r.nom==="film"&&a.dataset.nav==="programme")));
   $$("[data-nav]").forEach(a => { if (a.hasAttribute("aria-current")) a.setAttribute("aria-current","page"); });
-  const titres = {accueil:"",programme:t("nav_prog"),prochainement:t("prochainement"),tarifs:t("tarifs"),infos:t("infos"),compte:t("nav_compte"),reserver:t("e_places"),paiement:t("paiement"),billet:t("e_billet"),mentions:t("mentions"),admin:t("admin")};
+  const titres = {accueil:"",programme:t("nav_prog"),prochainement:t("prochainement"),tarifs:t("tarifs"),infos:t("infos"),reserver:t("e_places"),paiement:t("paiement"),billet:t("e_billet"),mentions:t("mentions"),admin:t("admin")};
   const f = r.nom==="film" && film(r.arg);
   document.title = (f ? f.titre+" – " : (Object.prototype.hasOwnProperty.call(titres, r.nom) && titres[r.nom] ? titres[r.nom]+" – " : "")) + "Kino & Co";
   if (!garderFocus){
@@ -955,7 +922,6 @@ document.addEventListener("click", e => {
   if (a==="pause"){ etat.pause = !etat.pause; rerendre('[data-action="pause"]'); }
   else if (a==="jour"){ etat[el.dataset.cle] = +el.dataset.i; rerendre('[data-action="jour"][data-i="'+el.dataset.i+'"]'); }
   else if (a==="vue"){ etat.vue = el.dataset.v; rerendre('[data-action="vue"][data-v="'+el.dataset.v+'"]'); }
-  else if (a==="onglet-compte"){ etat.onglet = el.dataset.v; rerendre('[data-action="onglet-compte"][data-v="'+el.dataset.v+'"]'); }
   else if (a==="bande"){ $("#dlg-titre").textContent = el.dataset.titre; $("#dlg-bande").showModal(); }
   else if (a==="siege"){
     const p = el.dataset.p, b = brouillon, i = b.places.indexOf(p);
@@ -974,7 +940,6 @@ document.addEventListener("click", e => {
   else if (a==="vers-paiement"){ location.hash = "#/paiement"; }
   else if (a==="imprimer"){ window.print(); }
   else if (a==="prevenir"){ const s = store.get("prevenir", []), id = el.dataset.id, i = s.indexOf(id); if (i>=0) s.splice(i,1); else s.push(id); store.set("prevenir", s); rerendre('[data-action="prevenir"][data-id="'+id+'"]'); }
-  else if (a==="deconnexion"){ store.set("utilisateur", null); rerendre(); }
   /* --- Admin --- */
   else if (a==="adm-ajout-horaire"){ const z = $("#horaires"); z.insertAdjacentHTML("beforeend", ligneHoraire("20:30","VO")); const hs = $$(".h-heure", z); hs[hs.length-1].focus(); }
   else if (a==="adm-suppr-horaire"){ el.closest(".ligne-horaire").remove(); $('[data-action="adm-ajout-horaire"]').focus(); }
@@ -1006,8 +971,7 @@ document.addEventListener("click", e => {
     store.set("lang", lang); brouillon = null;
     rerendre('[data-action="effacer"]'); const m = $("#ml-msg"); if (m) m.innerHTML = '<p class="message-ok" style="margin:16px 0 0">'+t("ml_efface")+'</p>';
   }
-  else if (a==="annuler" && route().nom==="admin"){ store.set("reservations", reservations().filter(r => r.code!==el.dataset.code)); flash = t("annulee"); rerendre("h1"); }
-  else if (a==="annuler"){ store.set("reservations", reservations().filter(r => r.code!==el.dataset.code)); rerendre(); const m = $("#compte-msg"); if (m) m.innerHTML = '<p class="message-ok" style="margin:16px 0">'+t("annulee")+'</p>'; }
+  else if (a==="annuler"){ /* depuis l'admin */ store.set("reservations", reservations().filter(r => r.code!==el.dataset.code)); flash = t("annulee"); rerendre("h1"); }
 });
 /* Admin : l'aperçu de l'affiche change pendant qu'on tape le titre ou qu'on choisit les couleurs */
 document.addEventListener("input", e => {
@@ -1039,7 +1003,7 @@ document.addEventListener("change", e => {
 /* marquer() affiche ou cache l'erreur d'un champ ; emailOk() vérifie une adresse e-mail */
 function marquer(id, ok){ const c = $("#c-"+id); if (c) c.classList.toggle("en-erreur", !ok); const i = $("#"+id); if (i) i.setAttribute("aria-invalid", !ok); return ok; }
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-/* Branche les formulaires de la page affichée (paiement, contact, compte).
+/* Branche les formulaires de la page affichée (paiement, contact, admin).
    Appelée à chaque affichage car le HTML des pages est recréé. */
 function lierFormulaires(){
   const fp = $("#form-paiement");
@@ -1061,11 +1025,8 @@ function lierFormulaires(){
     const pris = placesPrises(b.seance); if (b.places.some(p => pris.has(p))){ location.hash = "#/reserver/"+b.seance; return; }
     /* Code de réservation au hasard, en vérifiant qu'il n'existe pas déjà */
     let code; do { code = "KC-"; for (let i=0;i<6;i++) code += lettres[Math.floor(Math.random()*lettres.length)]; } while (reservations().some(x => x.code === code));
-    const u = store.get("utilisateur", null);
-    /* client = e-mail du compte connecté : la réservation apparaîtra dans « Mes réservations » */
-    const r = { code, seance:b.seance, places:triPlaces(b.places), tarifs:b.tarifs, total:totalDe(b.tarifs), nom:v("nom"), email:v("email"), client: u ? u.email : v("email"), creee:new Date().toISOString() };
+    const r = { code, seance:b.seance, places:triPlaces(b.places), tarifs:b.tarifs, total:totalDe(b.tarifs), nom:v("nom"), email:v("email"), creee:new Date().toISOString() };
     const all = reservations(); all.push(r); store.set("reservations", all);
-    if (!u) store.set("utilisateur", { nom:r.nom, email:r.email });
     brouillon = null; store.set("brouillon", null);
     location.hash = "#/billet/"+code;
   });
@@ -1135,16 +1096,6 @@ function lierFormulaires(){
     SITE.fa = { fr: $("#fafr").value, de: $("#fade").value };
     SITE.credits = { fr: $("#crfr").value.trim(), de: $("#crde").value.trim() };
     sauverDonnees(); flash = t("adm_site_ok"); rerendre("h1");
-  });
-  const fu = $("#form-compte");
-  if (fu) fu.addEventListener("submit", e => {
-    e.preventDefault();
-    const mail = $("#umail").value.trim(), nomEl = $("#unom");
-    const ok = [marquer("umail", emailOk(mail))]; if (nomEl) ok.unshift(marquer("unom", nomEl.value.trim().length>1));
-    ok.push(marquer("umdp", $("#umdp").value.length>=6));
-    if (ok.includes(false)){ const premier = $(".en-erreur input"); if (premier) premier.focus(); return; }
-    const nom = nomEl ? nomEl.value.trim() : (mail.split("@")[0].replace(/[._-]/g," ").replace(/\b\w/g, c=>c.toUpperCase()));
-    store.set("utilisateur", { nom, email: mail }); rerendre();
   });
 }
 

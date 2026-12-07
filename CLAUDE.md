@@ -22,7 +22,8 @@ Pages (navigation par le hash de l'URL, ex. `#/programme`) :
 - `#/reserver/<id-seance>` : plan de salle (8 rangs A–H × 12 places, 8 places max), tarifs, total
 - `#/paiement` : formulaire vérifié (paiement fictif, carte de test 4242 4242 4242 4242)
 - `#/billet/<code>` : billet avec code de réservation, imprimable
-- `#/compte` : connexion / inscription simulées, liste des réservations, annulation
+- **Pas de comptes clients** (supprimés : trop compliqué à gérer avec la base). On réserve avec juste un nom et un e-mail ;
+  seule l'admin voit et annule les réservations. `#/compte` donne « page introuvable ».
 - `#/prochainement`, `#/tarifs`, `#/infos` (avec formulaire de contact ; `#/infos/contact` et `#/infos/acces` vont directement à la bonne partie)
 - `#/mentions` : mentions légales / Impressum (site fictif, auteurs, données, crédits, bouton pour effacer ses données)
 - `#/admin` (lien « Administration » dans le pied de page, pas encore protégé) : `#/admin/films` (liste, ajout, modification, suppression),
@@ -47,7 +48,8 @@ Fonctionnement simulé pour l'instant :
 - Les affiches sont **typographiques** (fonction `affiche()`, SVG dessiné par le site) : titre, réalisateur, année, couleurs `bg`/`fg`, 3 mises en page.
   Aucune affiche officielle (droits d'auteur).
 - Les places déjà prises sont générées au hasard (graine = id de la séance) **+ les vraies réservations** enregistrées dans le `localStorage` du navigateur.
-- Compte, réservations et messages de contact stockés dans `localStorage` (clés préfixées `kino:` : `reservations`, `utilisateur`, `messages`, `donnees`…).
+- Réservations et messages de contact stockés dans `localStorage` (clés préfixées `kino:` : `reservations`, `messages`, `donnees`, `brouillon`, `lang`…).
+  Une réservation : `{code, seance, places, tarifs, total, nom, email, creee}`.
   « Effacer mes données » (mentions légales) garde `kino:donnees` (le programme).
 - Identifiant de séance : `<idFilm>_<AAAAMMJJ>_<HHMM>`, ex. `amelie_20261207_1900` (id de film : lettres minuscules seulement).
 
@@ -60,7 +62,7 @@ Thème « salle obscure », sobre, pas de look « généré par IA » (pas de d�
 - Accessibilité : boutons et liens réels, cibles ≥ 44 px, focus visible, `prefers-reduced-motion` respecté, contrastes suffisants.
 
 ## Base de données prévue (partie allemande)
-Tables envisagées : `films`, `genres`, `films_genres`, `salles`, `seances`, `tarifs`, `clients`, `reservations`, `places_reservees`
+Tables envisagées : `films`, `genres`, `films_genres`, `salles`, `seances`, `tarifs`, `reservations` (avec nom et e-mail du client, pas de table de comptes), `places_reservees`
 (`places_reservees` : id, id_seance, rang, numero, id_reservation, avec une contrainte **UNIQUE (id_seance, rang, numero)**
 pour empêcher deux personnes de réserver la même place).
 Au chargement de la page de réservation, le site devra demander à la base les places déjà prises pour la séance.
@@ -70,7 +72,7 @@ Au chargement de la page de réservation, le site devra demander à la base les 
 2. Préparer le branchement à la base de données (probablement un petit serveur PHP + MySQL) : remplacer les données d'exemple par des appels au serveur.
 3. ~~Passer à de vrais films~~ (fait, sans TMDB : saisie à la main + affiches typographiques).
 4. ~~Page admin~~ (fait, en localStorage). Avec la base : la protéger par un mot de passe et enregistrer côté serveur.
-5. Vrais comptes avec mots de passe chiffrés côté serveur.
+5. ~~Comptes clients~~ (abandonné). Seul l'accès admin aura un mot de passe (haché côté serveur).
 
 ## Règles de travail
 - Toujours tester le site après une modification (navigation, réservation de bout en bout, version allemande, affichage mobile).
