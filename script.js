@@ -396,11 +396,10 @@ function affiche(f, w, avecTitre=true, label=true){
   return '<svg '+aria+' viewBox="0 0 200 300" style="width:'+w+';height:auto;border-radius:3px"><rect width="200" height="300" fill="'+esc(f.bg)+'"/>'+corps+'<rect width="200" height="300" filter="url(#grain)" opacity=".12"/></svg>';
 }
 /* Dessin d'un siège de cinéma et icônes pause / lecture */
-/* genre = "libre" (avec un contour clair), "pris" (avec une petite croix) ou rien (siège choisi) */
-function siegeSvg(size, genre){
+/* Dessin d'un siège plein ; sa couleur vient du CSS (velours si libre, lumière si choisi, gris si déjà pris) */
+function siegeSvg(size){
   const h = Math.round(size*28/30);
-  const croix = genre==="pris" ? '<path d="M11.5 14.5l7 6M18.5 14.5l-7 6" stroke="#8A8290" stroke-width="2" stroke-linecap="round"/>' : '';
-  return '<svg aria-hidden="true" width="'+size+'" height="'+h+'" viewBox="0 0 30 28" fill="currentColor"><g'+(genre==="libre"?' class="contour"':'')+'><path d="M5 13V7a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v6"/><rect x="1" y="12" width="28" height="11" rx="4"/><rect x="1" y="12" width="5" height="14" rx="2"/><rect x="24" y="12" width="5" height="14" rx="2"/></g>'+croix+'</svg>';
+  return '<svg aria-hidden="true" width="'+size+'" height="'+h+'" viewBox="0 0 30 28" fill="currentColor"><g><path d="M5 13V7a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v6"/><rect x="1" y="12" width="28" height="11" rx="4"/><rect x="1" y="12" width="5" height="14" rx="2"/><rect x="24" y="12" width="5" height="14" rx="2"/></g></svg>';
 }
 /* Symbole d'un fauteuil roulant, pour les emplacements adaptés */
 function fauteuilSvg(size){ const h = Math.round(size*28/30); return '<svg aria-hidden="true" width="'+size+'" height="'+h+'" viewBox="0 0 30 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="3.5" r="2.6" fill="currentColor" stroke="none"/><path d="M13 8.5v8h7l3 7h3"/><path d="M13 12.5h6"/><path d="M9.5 12.5a7.5 7.5 0 1 0 10.5 9.5"/></svg>'; }
@@ -587,7 +586,7 @@ pages.reserver = (id) => {
     for (let n=1;n<=NUM;n++){
       const p = l+n, choisi = b.places.includes(p), occ = pris.has(p) && !choisi, pmr = PMR.includes(p);
       /* Emplacement fauteuil : autre dessin et autre description pour les lecteurs d'écran */
-      const dessin = pmr ? fauteuilSvg(30) : siegeSvg(30, occ ? "pris" : (choisi ? "" : "libre"));
+      const dessin = pmr ? fauteuilSvg(30) : siegeSvg(30);
       const cls = 'class="siege'+(pmr?' pmr':'')+'"';
       h += occ ? '<button type="button" '+cls+' disabled aria-label="'+t(pmr?"pmr_prise":"s_prise",{s:p})+'">'+dessin+'</button>'
                : '<button type="button" '+cls+' data-action="siege" data-p="'+p+'" aria-pressed="'+choisi+'" aria-label="'+t(pmr?(choisi?"pmr_choisie":"pmr_libre"):(choisi?"s_choisie":"s_libre"),{s:p})+'">'+dessin+'</button>';
@@ -606,7 +605,7 @@ pages.reserver = (id) => {
    '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px"><div><h1 class="serif" tabindex="-1" style="margin:0;font-weight:800;font-size:clamp(38px,4.5vw,56px);line-height:.95;letter-spacing:-1px">'+titreHtml(f)+'</h1><p style="margin:12px 0 0;font-size:17px;color:var(--clair)">'+dateLongue(s.jour)+', '+s.heure+', '+minus(t("salle_n",{n:f.salle}))+', '+minus(s.version==="VO"?t("vo_long"):t("vf_long"))+'</p></div><a href="#/film/'+f.id+'" class="lien-fort">'+t("changer")+'</a></div>'+
    '<h2 style="margin:0 0 8px;font:600 18px var(--sans)">'+t("choisir")+'</h2><p style="margin:0 0 28px;font-size:15px;color:var(--doux)">'+t("places_aide")+'</p>'+
    '<div class="plan-scroll"><div class="plan"><div class="ecran"><div class="barre" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div><p>'+t("ecran")+'</p></div>'+rangs+'</div></div>'+
-   '<div class="legende" style="justify-content:center;margin-top:24px;color:var(--clair)"><span style="color:var(--velours)">'+siegeSvg(20,"libre")+'<span style="color:var(--clair)">'+t("libre")+'</span></span><span style="color:var(--lumiere)">'+siegeSvg(20)+'<span style="color:var(--clair)">'+t("vos_places")+'</span></span><span style="color:var(--occupe)">'+siegeSvg(20,"pris")+'<span style="color:var(--clair)">'+t("reservee")+'</span></span><span style="color:var(--velours-clair)">'+fauteuilSvg(20)+'<span style="color:var(--clair)">'+t("pmr_legende")+'</span></span></div>'+
+   '<div class="legende" style="justify-content:center;margin-top:24px;color:var(--clair)"><span style="color:var(--velours)">'+siegeSvg(20)+'<span style="color:var(--clair)">'+t("libre")+'</span></span><span style="color:var(--lumiere)">'+siegeSvg(20)+'<span style="color:var(--clair)">'+t("vos_places")+'</span></span><span style="color:var(--occupe)">'+siegeSvg(20)+'<span style="color:var(--clair)">'+t("reservee")+'</span></span><span style="color:var(--velours-clair)">'+fauteuilSvg(20)+'<span style="color:var(--clair)">'+t("pmr_legende")+'</span></span></div>'+
   '</div>'+
   '<aside class="resa-billet" aria-labelledby="titre-billet"><div class="billet-haut"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 id="titre-billet" style="margin:0;font:700 26px var(--serif)">'+t("votre_billet")+'</h2><span style="font:italic 400 16px var(--serif)">Kino &amp; Co</span></div>'+
    '<p style="margin:14px 0 0;font:600 italic 22px var(--serif);line-height:1.15">'+esc(f.titre)+'</p><p class="petit" style="font-size:14px;margin-top:4px">'+dateLongue(s.jour)+', '+s.heure+', '+verTxt(s.version)+'</p>'+
