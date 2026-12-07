@@ -233,6 +233,26 @@ img,svg{display:block}
 /* Parties de la page Infos atteintes depuis le pied de page : on laisse la place de l'en-tête collant */
 #acces,#contact{scroll-margin-top:96px}
 
+/* Administration */
+/* Sous-menu de l'admin : des liens qui ressemblent aux onglets */
+a.onglet{text-decoration:none;display:inline-flex;align-items:center}
+.onglet[aria-current="page"]{color:var(--texte);font-weight:600;border-bottom-color:var(--lumiere)}
+.admin fieldset{margin:0;border:1px solid var(--trait);border-radius:6px;padding:16px 18px 18px;min-width:0}
+.admin legend{font-weight:600;font-size:15px;padding:0 6px}
+/* Les champs date, heure et couleur avec des icônes claires sur fond sombre */
+.admin input,.admin select{color-scheme:dark}
+.champ input[type="color"]{width:88px;padding:4px;cursor:pointer}
+.ligne-horaire{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.ligne-horaire label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.ligne-horaire input,.ligne-horaire select{font:500 16px var(--sans);color:var(--texte);background:var(--salle);border:1px solid var(--trait);border-radius:6px;padding:10px 12px;min-height:48px}
+/* Cases à cocher des jours : grandes zones cliquables (44 px) */
+.cases-jours{display:flex;flex-wrap:wrap;gap:4px 22px}
+.case{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.case::first-letter{text-transform:uppercase}
+.case input{width:20px;height:20px;margin:0;accent-color:var(--lumiere)}
+/* Cadre des erreurs du formulaire */
+.alerte{background:#3A1A20;color:#FFD3D9;border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-weight:500}
+
 /* Fenêtre bande-annonce */
 /* overflow:visible : sinon la fenêtre coupe le bouton « Fermer », placé au-dessus d'elle */
 dialog{border:0;padding:0;background:transparent;max-width:min(960px,92vw);width:100%;overflow:visible}

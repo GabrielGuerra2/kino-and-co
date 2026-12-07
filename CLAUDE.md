@@ -11,7 +11,7 @@ Site web d'un cinéma fictif, **Kino & Co**, réalisé pour un **projet scolaire
 Le site tient en **trois fichiers**, sans framework ni serveur (il s'ouvre directement dans un navigateur) :
 - `index.html` : la structure fixe (en-tête, zone `<main id="app">`, pied de page, fenêtre bande-annonce) ;
 - `style.css` : toute l'apparence (couleurs, polices, mise en page, mobile, impression) ;
-- `script.js` : textes FR/DE (`T`), données d'exemple, pages, routeur, actions et formulaires ;
+- `script.js` : textes FR/DE (`T`), données de départ, affiches, pages (dont l'admin), routeur, actions et formulaires ;
 - `favicon.svg` : l'icône de l'onglet (un siège).
 Les trois fichiers doivent rester dans le même dossier.
 
@@ -25,6 +25,11 @@ Pages (navigation par le hash de l'URL, ex. `#/programme`) :
 - `#/compte` : connexion / inscription simulées, liste des réservations, annulation
 - `#/prochainement`, `#/tarifs`, `#/infos` (avec formulaire de contact ; `#/infos/contact` et `#/infos/acces` vont directement à la bonne partie)
 - `#/mentions` : mentions légales / Impressum (site fictif, auteurs, données, crédits, bouton pour effacer ses données)
+- `#/admin` (lien « Administration » dans le pied de page, pas encore protégé) : `#/admin/films` (liste, ajout, modification, suppression),
+  `#/admin/film/<id>` ou `nouveau` (titre, réalisation, acteurs, année, durée, genre, âge, pays, salle, horaires + VF/VO, jours, résumés FR/DE, couleurs de l'affiche),
+  `#/admin/bientot` + `#/admin/prochain/<id>` (films à venir, bouton « Mettre à l'affiche »), `#/admin/site` (tarifs, films du ciné franco-allemand,
+  noms des classes dans le générique, remise à zéro), `#/admin/reservations` (toutes, annulables), `#/admin/messages` (formulaire de contact).
+  L'admin refuse : champs vides, résumé manquant dans une langue, heure avant 10:00 ou trop tardive, **salle déjà occupée** (conflit d'horaires).
 
 Réservation : 2 emplacements fauteuil roulant par salle (`PMR` = H1 et H12) ; les places sont gardées **10 minutes**
 à partir de la première place choisie (minuteur), puis libérées.
@@ -32,11 +37,19 @@ Réservation : 2 emplacements fauteuil roulant par salle (`PMR` = H1 et H12) ; l
 Adresse (inventée) : Kino & Co, 27 rue des Deux-Rives, 67100 Strasbourg — tram D, arrêt Port du Rhin.
 
 Fonctionnement simulé pour l'instant :
-- Films, séances et prix = **données d'exemple** regroupées en haut du script (`FILMS`, `BIENTOT`, `PRIX`).
-- Les affiches sont des **dessins SVG temporaires** (objet `ART`) ; elles seront remplacées par les vraies affiches via l'**API TMDB** (gratuite en usage non commercial, attribution obligatoire dans le générique de fin).
+- **Vrais films** (Amélie, Im Westen nichts Neues, Intouchables, Anatomie d'une chute, Good Bye Lenin!, Ma vie de Courgette,
+  Das Leben der Anderen, Lola rennt ; à venir : Les Parapluies de Cherbourg, Der Himmel über Berlin, Metropolis).
+  **Pas de TMDB** : infos saisies à la main, résumés écrits par nous (FR + DE). Âges et durées à vérifier.
+- Données de départ dans `donneesExemple()` ; `chargerDonnees()` remplit `FILMS`, `BIENTOT`, `PRIX`, `SITE` (ciné franco-allemand `SITE.fa`,
+  noms des classes `SITE.credits`) depuis `localStorage` (`kino:donnees`, modifié par l'admin) ou les données de départ ; `sauverDonnees()` enregistre.
+- Film à l'affiche : `{id, titre, annee, genre, duree, age, pays, salle, real, avec, bg, fg, seances:[["14:00","VF"],…], jours, syn:{fr,de}}`
+  (`jours` = jours de la semaine 0=dimanche…6=samedi, ou `null` = tous les jours). Film à venir : même chose sans salle/séances, avec `sortie` = `AAAAMMJJ`.
+- Les affiches sont **typographiques** (fonction `affiche()`, SVG dessiné par le site) : titre, réalisateur, année, couleurs `bg`/`fg`, 3 mises en page.
+  Aucune affiche officielle (droits d'auteur).
 - Les places déjà prises sont générées au hasard (graine = id de la séance) **+ les vraies réservations** enregistrées dans le `localStorage` du navigateur.
-- Compte et réservations stockés dans `localStorage` (clés préfixées `kino:`).
-- Identifiant de séance : `<idFilm>_<AAAAMMJJ>_<HHMM>`, ex. `nuits_20261207_2045`.
+- Compte, réservations et messages de contact stockés dans `localStorage` (clés préfixées `kino:` : `reservations`, `utilisateur`, `messages`, `donnees`…).
+  « Effacer mes données » (mentions légales) garde `kino:donnees` (le programme).
+- Identifiant de séance : `<idFilm>_<AAAAMMJJ>_<HHMM>`, ex. `amelie_20261207_1900` (id de film : lettres minuscules seulement).
 
 ## Design (à respecter)
 Thème « salle obscure », sobre, pas de look « généré par IA » (pas de dégradés décoratifs, pas de cartes identiques partout, pas d'emoji).
@@ -55,9 +68,8 @@ Au chargement de la page de réservation, le site devra demander à la base les 
 ## Prochaines étapes souhaitées
 1. ~~Réorganiser le code en `index.html`, `style.css` et `script.js`~~ (fait).
 2. Préparer le branchement à la base de données (probablement un petit serveur PHP + MySQL) : remplacer les données d'exemple par des appels au serveur.
-3. **Décision : on passe à de vrais films** (à la place des films inventés). Reste à choisir la source des infos et des affiches
-   (TMDB avec attribution dans le générique, ou saisie à la main dans la base + affiches dessinées par nous).
-4. Ajouter une page admin (ajouter un film, une séance).
+3. ~~Passer à de vrais films~~ (fait, sans TMDB : saisie à la main + affiches typographiques).
+4. ~~Page admin~~ (fait, en localStorage). Avec la base : la protéger par un mot de passe et enregistrer côté serveur.
 5. Vrais comptes avec mots de passe chiffrés côté serveur.
 
 ## Règles de travail
