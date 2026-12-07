@@ -289,7 +289,7 @@ const verTxt = v => v==="VO" ? t("vo") : t("vf");
 /* Un film passe les jours choisis dans l'admin (f.jours : 0 = dimanche... 6 = samedi), ou tous les jours */
 function projete(f, jour){ return !f.jours || !f.jours.length || f.jours.includes(jour.getDay()); }
 /* Liste des séances d'un film pour un jour donné.
-   Identifiant d'une séance : <idFilm>_<AAAAMMJJ>_<HHMM>, ex. nuits_20261207_2045 */
+   Identifiant d'une séance : <idFilm>_<AAAAMMJJ>_<HHMM>, ex. amelie_20261207_1900 */
 function seancesDu(f, jour){
   if (!projete(f, jour)) return [];
   return f.seances.map(([h,v]) => ({ id: f.id+"_"+ymd(jour)+"_"+h.replace(":",""), film:f, jour, heure:h, version:v }));
@@ -502,7 +502,7 @@ function blocTarifs(){
 
 
 /* Chaque page est une fonction qui renvoie son HTML.
-   Le routeur (plus bas) appelle la bonne fonction selon l'adresse (#/programme, #/film/nuits...). */
+   Le routeur (plus bas) appelle la bonne fonction selon l'adresse (#/programme, #/film/amelie...). */
 /* ---------- Pages ---------- */
 const pages = {};
 /* Page d'accueil : défilé, séances du jour, franco-allemand, prochainement, tarifs */
@@ -896,7 +896,7 @@ function pageMessage(msg){ return '<section class="section"><div class="wrap"><h
 
 
 /* ---------- Routeur ---------- */
-/* Lit l'adresse : « #/film/nuits » donne { nom: "film", arg: "nuits" } */
+/* Lit l'adresse : « #/film/amelie » donne { nom: "film", arg: "amelie" } */
 function route(){
   const parts = (location.hash.replace(/^#\/?/,"") || "").split("/");
   return { nom: parts[0] || "accueil", arg: parts[1], arg2: parts[2] };
