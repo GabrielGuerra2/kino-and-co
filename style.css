@@ -24,6 +24,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 button{font-family:inherit}
 img,svg{display:block}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Le lien « Aller au contenu » devient visible quand on l'atteint avec la touche Tab */
+.sr:focus{position:fixed!important;top:8px;left:8px;z-index:100;width:auto;height:auto;clip:auto;padding:12px 16px;border-radius:6px;background:var(--lumiere);color:#1A1206;font-weight:600}
 
 /* Conteneur centré (largeur max 1280 px) et styles de texte communs */
 .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
@@ -53,7 +55,7 @@ img,svg{display:block}
 .champ input,.champ textarea,.champ select,select.select{font:500 16px var(--sans);color:var(--texte);background:var(--surface);border:1px solid var(--trait);border-radius:6px;padding:12px 14px;min-height:48px;width:100%}
 .champ .aide{font-size:14px;color:var(--doux)}
 .champ .erreur{font-size:14px;color:#FF9AA5;display:none}
-.champ.en-erreur input{border-color:#FF6B7C}
+.champ.en-erreur input,.champ.en-erreur textarea{border-color:#FF6B7C}
 .champ.en-erreur .erreur{display:block}
 /* Légende des couleurs (VF / VO / passé, sièges) */
 .legende{display:flex;flex-wrap:wrap;gap:24px;font-size:14px;color:var(--doux)}
@@ -73,7 +75,7 @@ img,svg{display:block}
 .nav a:hover{color:var(--texte)}
 .nav a[aria-current="page"]{color:var(--texte);border-bottom-color:var(--lumiere)}
 .langues{display:flex;gap:4px}
-.langues button{border:1px solid transparent;background:transparent;color:var(--doux);border-radius:4px;padding:6px 10px;min-height:36px;font:500 14px var(--sans);cursor:pointer}
+.langues button{border:1px solid transparent;background:transparent;color:var(--doux);border-radius:4px;padding:6px 10px;min-height:44px;font:500 14px var(--sans);cursor:pointer}
 .langues button[aria-pressed="true"]{border-color:var(--texte);color:var(--texte);font-weight:600}
 .compte{display:flex;align-items:center;gap:8px;color:var(--texte);text-decoration:none;font-weight:500;font-size:15px;min-height:44px;white-space:nowrap}
 .compte:hover{color:var(--lumiere)}
@@ -224,7 +226,8 @@ img,svg{display:block}
 .liens-pied a{color:var(--doux)}
 
 /* Fenêtre bande-annonce */
-dialog{border:0;padding:0;background:transparent;max-width:min(960px,92vw);width:100%}
+/* overflow:visible : sinon la fenêtre coupe le bouton « Fermer », placé au-dessus d'elle */
+dialog{border:0;padding:0;background:transparent;max-width:min(960px,92vw);width:100%;overflow:visible}
 dialog::backdrop{background:rgba(0,0,0,.85)}
 dialog .cadre{aspect-ratio:16/9;background:#07090E;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--doux);text-align:center;padding:24px}
 dialog .fermer{position:absolute;top:-52px;right:0}
@@ -243,7 +246,8 @@ dialog .fermer{position:absolute;top:-52px;right:0}
   .burger{display:inline-flex}
   .entete .wrap{flex-wrap:wrap}
   .nav,.langues,.compte{display:none}
-  .entete.ouvert .nav{display:flex;flex-direction:column;width:100%;order:3;gap:0}
+  /* flex:0 0 100% : le menu ouvert prend toute la largeur (avant, « flex:1 » le rendait étroit et les langues se mettaient à côté) */
+  .entete.ouvert .nav{display:flex;flex-direction:column;width:100%;flex:0 0 100%;order:3;gap:0}
   .entete.ouvert .nav a{padding:12px 0;border-bottom:1px solid var(--trait)}
   .entete.ouvert .langues,.entete.ouvert .compte{display:flex;order:4}
   .fiche{grid-template-columns:1fr}
@@ -257,5 +261,9 @@ dialog .fermer{position:absolute;top:-52px;right:0}
 /* Impression du billet : on cache l'en-tête, le pied de page et les boutons */
 @media print{
   .entete,.generique,.no-print{display:none!important}
-  body{background:#fff}
+  body{background:#fff;color:#000}
+  /* Textes clairs (faits pour le fond noir) imprimés en foncé, sinon ils seraient invisibles sur le papier blanc */
+  .sous{color:#333!important}
+  /* Garder le fond « papier » du billet à l'impression */
+  .billet-haut,.billet-bas,.perfo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }

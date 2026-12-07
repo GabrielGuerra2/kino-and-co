@@ -45,6 +45,7 @@ function euros(n){ return new Intl.NumberFormat(lang==="de"?"de-DE":"fr-FR",{sty
    T contient tous les textes du site dans les deux langues.
    Règle : chaque nouvelle clé doit exister en français ET en allemand. */
 let lang = store.get("lang","fr");
+if (lang!=="fr" && lang!=="de") lang = "fr";
 const T = {
 fr:{
 menu:"Menu",nav_prog:"Programme",nav_next:"Prochainement",nav_tarifs:"Tarifs",nav_infos:"Infos pratiques",nav_compte:"Mon compte",
@@ -83,7 +84,10 @@ ecrire:"Nous écrire",message:"Message",envoyer:"Envoyer le message",envoye:"Mer
 credits_intro:"Un site imaginé et construit par",c_design:"Conception et design",c_db:"Base de données",c_trad:"Traduction",c_trad_v:"Les deux classes, ensemble",c_data:"Affiches et données des films",c_data_v:"[TMDB, une fois l'API branchée]",
 contact:"Contact",acces_horaires:"Accès et horaires",mentions:"Mentions légales",introuvable:"Cette page n'existe pas.",accueil:"Retour à l'accueil",
 g_drame:"Drame",g_sf:"Science-fiction",g_comdram:"Comédie dramatique",g_comedie:"Comédie",g_thriller:"Thriller",g_horreur:"Horreur",g_animation:"Animation",g_aventure:"Aventure",
-a_tp:"Tous publics",a_16:"Interdit aux moins de 16 ans",a_6:"Dès 6 ans",a_12:"Déconseillé aux moins de 12 ans",film_fr:"Film français",film_de:"Film allemand"
+a_tp:"Tous publics",a_16:"Interdit aux moins de 16 ans",a_6:"Dès 6 ans",a_12:"Déconseillé aux moins de 12 ans",film_fr:"Film français",film_de:"Film allemand",
+aller_contenu:"Aller au contenu",nav_aria:"Navigation principale",next_day:"Prochaine séance le {d}",place_1:"{n} place",place_n:"{n} places",
+repartir_1:"Choisissez un tarif pour votre place.",err_exp_passe:"Cette carte est expirée.",err_msg:"Écrivez votre message.",err_mdp:"Le mot de passe doit contenir au moins 6 caractères.",
+conflit:"Certaines de vos places viennent d'être réservées par quelqu'un d'autre. Choisissez-en d'autres."
 },
 de:{
 menu:"Menü",nav_prog:"Programm",nav_next:"Demnächst",nav_tarifs:"Preise",nav_infos:"Praktische Infos",nav_compte:"Mein Konto",
@@ -122,11 +126,18 @@ ecrire:"Schreiben Sie uns",message:"Nachricht",envoyer:"Nachricht senden",envoye
 credits_intro:"Eine Website, entworfen und gebaut von",c_design:"Konzept und Design",c_db:"Datenbank",c_trad:"Übersetzung",c_trad_v:"Beide Klassen gemeinsam",c_data:"Plakate und Filmdaten",c_data_v:"[TMDB, sobald die API angebunden ist]",
 contact:"Kontakt",acces_horaires:"Anfahrt und Öffnungszeiten",mentions:"Impressum",introuvable:"Diese Seite gibt es nicht.",accueil:"Zur Startseite",
 g_drame:"Drama",g_sf:"Science-Fiction",g_comdram:"Tragikomödie",g_comedie:"Komödie",g_thriller:"Thriller",g_horreur:"Horror",g_animation:"Animation",g_aventure:"Abenteuer",
-a_tp:"Ohne Altersbeschränkung",a_16:"Ab 16 Jahren",a_6:"Ab 6 Jahren",a_12:"Ab 12 Jahren",film_fr:"Französischer Film",film_de:"Deutscher Film"
+a_tp:"Ohne Altersbeschränkung",a_16:"Ab 16 Jahren",a_6:"Ab 6 Jahren",a_12:"Ab 12 Jahren",film_fr:"Französischer Film",film_de:"Deutscher Film",
+aller_contenu:"Zum Inhalt springen",nav_aria:"Hauptnavigation",next_day:"Nächste Vorstellung am {d}",place_1:"{n} Platz",place_n:"{n} Plätze",
+repartir_1:"Wählen Sie einen Tarif für Ihren Platz.",err_exp_passe:"Diese Karte ist abgelaufen.",err_msg:"Bitte schreiben Sie Ihre Nachricht.",err_mdp:"Das Passwort muss mindestens 6 Zeichen haben.",
+conflit:"Einige Ihrer Plätze wurden gerade von jemand anderem reserviert. Bitte wählen Sie andere."
 }};
 /* t("cle") renvoie le texte dans la langue actuelle (le français si la traduction manque).
    Les {variables} sont remplacées : t("salle_n", {n:3}) donne « Salle 3 ». */
-function t(k, vars){ let s = (T[lang] && T[lang][k]) || T.fr[k] || k; if (vars) for (const v in vars) s = s.replace("{"+v+"}", vars[v]); return s; }
+function t(k, vars){ let s = (T[lang] && T[lang][k]) || T.fr[k] || k; if (vars) for (const v in vars) s = s.split("{"+v+"}").join(vars[v]); return s; }
+/* Met en minuscule seulement en français (en allemand les noms gardent leur majuscule : « Saal 3 ») */
+const minus = s => lang==="de" ? s : s.toLowerCase();
+/* « 1 place » / « 3 places » (et « 1 Platz » / « 3 Plätze » en allemand) */
+const nbPlaces = n => t(n===1 ? "place_1" : "place_n", {n});
 
 /* ---------- Données (exemples, à remplacer par la base de données) ---------- */
 /* Prix des billets en euros */
@@ -211,9 +222,15 @@ function seanceParId(id){
 }
 /* Texte « Prochaine séance à 20:45 » ou « Prochaine séance demain » */
 function prochaineSeance(f){
-  const j = today0();
-  const s = seancesDu(f, j).find(x => !estPassee(x));
-  return s ? t("next_at",{t:s.heure}) : t("next_tomorrow");
+  /* On regarde aujourd'hui, puis les jours suivants, jusqu'à trouver une séance pas encore commencée */
+  for (let i=0;i<7;i++){
+    const j = addDays(today0(), i), s = seancesDu(f, j).find(x => !estPassee(x));
+    if (!s) continue;
+    if (i===0) return t("next_at",{t:s.heure});
+    if (i===1) return t("next_tomorrow");
+    return t("next_day",{d:dateLongue(j)});
+  }
+  return "";
 }
 /* Les 7 prochains jours (aujourd'hui compris) et leur nom pour les onglets */
 function jours(){ const j = today0(); return Array.from({length:7}, (_, i) => addDays(j, i)); }
@@ -226,7 +243,7 @@ function dateLongue(d){ return new Intl.DateTimeFormat(lang==="de"?"de-DE":"fr-F
 /* Places déjà prises : exemple aléatoire + vraies réservations du navigateur */
 /* Salle : 8 rangs (A à H) de 12 places */
 const RANGS = "ABCDEFGH".split(""); const NUM = 12;
-function reservations(){ return store.get("reservations", []); }
+function reservations(){ const r = store.get("reservations", []); return Array.isArray(r) ? r : []; }
 /* Places occupées d'une séance. Plus tard, cette fonction demandera la liste à la base de données. */
 function placesPrises(seanceId){
   const r = rng(hash(seanceId)); const pris = new Set();
@@ -389,6 +406,8 @@ let brouillon = store.get("brouillon", null);
 /* Barre des étapes 1. Séance  2. Places  3. Paiement  4. Billet (n = étape actuelle, à partir de 0) */
 function etapes(n){ return '<ol class="etapes" aria-label="'+(lang==="de"?"Schritte":"Étapes")+'">'+["e_seance","e_places","e_paiement","e_billet"].map((k,i)=>'<li'+(i===n?' aria-current="step"':'')+'><b>'+(i+1)+'.</b>'+t(k)+'</li>').join("")+'</ol>'; }
 /* Prix total selon le nombre de billets de chaque tarif */
+/* S'il y a plus de billets que de places (une place a été retirée), on enlève des billets : plein tarif d'abord */
+function ajusterTarifs(b){ const tf = b.tarifs; while (tf.plein+tf.reduit+tf.enfant > b.places.length){ if (tf.plein) tf.plein--; else if (tf.reduit) tf.reduit--; else tf.enfant--; } }
 function totalDe(tf){ return tf.plein*PRIX.plein + tf.reduit*PRIX.reduit + tf.enfant*PRIX.enfant; }
 /* Trie les places dans l'ordre : A1, A2, A10, B3... */
 function triPlaces(p){ return p.slice().sort((a,b)=> a[0]===b[0] ? (+a.slice(1))-(+b.slice(1)) : a.localeCompare(b)); }
@@ -400,6 +419,9 @@ pages.reserver = (id) => {
   if (!s || estPassee(s)) return pageMessage(t("seance_inconnue"));
   if (!brouillon || brouillon.seance !== id) { brouillon = { seance:id, places:[], tarifs:{plein:0,reduit:0,enfant:0} }; store.set("brouillon", brouillon); }
   const f = s.film, pris = placesPrises(id), b = brouillon;
+  /* Si une place choisie a été réservée entre-temps (par exemple dans un autre onglet), on la retire du brouillon */
+  const avant = b.places.length; b.places = b.places.filter(p => !pris.has(p));
+  if (b.places.length !== avant){ b.conflit = true; ajusterTarifs(b); store.set("brouillon", b); }
   const rangs = RANGS.map(l => {
     let h = '<div class="rang"><span class="l" aria-hidden="true">'+l+'</span>';
     for (let n=1;n<=NUM;n++){
@@ -418,7 +440,7 @@ pages.reserver = (id) => {
   const compteur = (k, label, sous) => '<div class="compteur"><div><p style="font-weight:600">'+label+'</p><p class="petit" style="font-size:14px">'+sous+'</p></div><div style="display:flex;align-items:center;gap:10px"><button type="button" class="moins" data-action="tarif" data-k="'+k+'" data-d="-1" aria-label="'+t("retirer")+' : '+label+'"'+(tf[k]===0?" disabled":"")+'>−</button><span style="min-width:16px;text-align:center;font:700 20px var(--serif)" aria-live="polite">'+tf[k]+'</span><button type="button" class="plus" data-action="tarif" data-k="'+k+'" data-d="1" aria-label="'+t("ajouter")+' : '+label+'"'+(somme>=nb?" disabled":"")+'>+</button></div></div>';
   return '<section class="section" style="padding-top:32px"><div class="wrap">'+etapes(1)+
   '<div class="resa"><div class="resa-salle">'+
-   '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px"><div><h1 class="serif" tabindex="-1" style="margin:0;font-weight:800;font-size:clamp(38px,4.5vw,56px);line-height:.95;letter-spacing:-1px">'+esc(f.lignes[0])+' <span class="italique">'+esc(f.lignes[1]||"")+'</span></h1><p style="margin:12px 0 0;font-size:17px;color:var(--clair)">'+dateLongue(s.jour)+', '+s.heure+', '+t("salle_n",{n:f.salle}).toLowerCase()+', '+(s.version==="VO"?t("vo_long"):t("vf_long")).toLowerCase()+'</p></div><a href="#/film/'+f.id+'" class="lien-fort">'+t("changer")+'</a></div>'+
+   '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px"><div><h1 class="serif" tabindex="-1" style="margin:0;font-weight:800;font-size:clamp(38px,4.5vw,56px);line-height:.95;letter-spacing:-1px">'+esc(f.lignes[0])+' <span class="italique">'+esc(f.lignes[1]||"")+'</span></h1><p style="margin:12px 0 0;font-size:17px;color:var(--clair)">'+dateLongue(s.jour)+', '+s.heure+', '+minus(t("salle_n",{n:f.salle}))+', '+minus(s.version==="VO"?t("vo_long"):t("vf_long"))+'</p></div><a href="#/film/'+f.id+'" class="lien-fort">'+t("changer")+'</a></div>'+
    '<h2 style="margin:0 0 8px;font:600 18px var(--sans)">'+t("choisir")+'</h2><p style="margin:0 0 28px;font-size:15px;color:var(--doux)">'+t("places_aide")+'</p>'+
    '<div class="plan-scroll"><div class="plan"><div class="ecran"><div class="barre" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div><p>'+t("ecran")+'</p></div>'+rangs+'</div></div>'+
    '<div class="legende" style="justify-content:center;margin-top:24px;color:var(--clair)"><span style="color:var(--velours)">'+siegeSvg(20)+'<span style="color:var(--clair)">'+t("libre")+'</span></span><span style="color:var(--lumiere)">'+siegeSvg(20)+'<span style="color:var(--clair)">'+t("vos_places")+'</span></span><span style="color:var(--occupe)">'+siegeSvg(20)+'<span style="color:var(--clair)">'+t("reservee")+'</span></span></div>'+
@@ -429,9 +451,9 @@ pages.reserver = (id) => {
    '<div class="perfo" aria-hidden="true"></div><div class="billet-bas">'+
    (nb===0 ? '<p style="margin:14px 0;color:var(--encre-doux)">'+t("aucune_place")+'</p>' :
      compteur("plein", t("t_plein"), euros(PRIX.plein)) + compteur("reduit", t("t_reduit"), euros(PRIX.reduit)+", "+t("justif")) + compteur("enfant", t("t_enfant"), euros(PRIX.enfant)))+
-   '<div style="display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 20px"><span style="font-weight:600">'+t("total")+(nb?", "+nb+" "+t("places").toLowerCase():"")+'</span><span style="font:800 36px var(--serif)">'+euros(totalDe(tf))+'</span></div>'+
+   '<div style="display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 20px"><span style="font-weight:600">'+t("total")+(nb?", "+nbPlaces(nb):"")+'</span><span style="font:800 36px var(--serif)">'+euros(totalDe(tf))+'</span></div>'+
    '<button type="button" class="btn" data-action="vers-paiement"'+(ok?"":" disabled")+'>'+t("continuer")+'</button>'+
-   '<p class="avertissement" aria-live="polite">'+(nb>0 && somme!==nb ? t("repartir",{n:nb}) : (b.max ? t("max") : ""))+'</p>'+
+   '<p class="avertissement" aria-live="polite">'+(b.conflit ? t("conflit") : nb>0 && somme!==nb ? (nb===1 ? t("repartir_1") : t("repartir",{n:nb})) : (b.max ? t("max") : ""))+'</p>'+
    '<div class="code-barres" aria-hidden="true"></div><p class="petit" style="margin-top:10px;text-align:center">'+t("gardees")+'</p>'+
   '</div></aside></div></div></section>';
 };
@@ -440,6 +462,7 @@ pages.reserver = (id) => {
 pages.paiement = () => {
   const b = brouillon; const s = b && seanceParId(b.seance);
   if (!b || !s || !b.places.length) return pageMessage(t("pas_resa"));
+  if (estPassee(s)) return pageMessage(t("seance_inconnue"));
   const f = s.film, total = totalDe(b.tarifs);
   const ch = (id, label, type, extra, aide, err) => '<div class="champ" id="c-'+id+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" '+extra+' aria-describedby="e-'+id+(aide?' a-'+id:'')+'">'+(aide?'<span class="aide" id="a-'+id+'">'+aide+'</span>':'')+'<span class="erreur" id="e-'+id+'">'+err+'</span></div>';
   const u = store.get("utilisateur", null);
@@ -465,6 +488,7 @@ pages.billet = (code) => {
   if (!r) return pageMessage(t("billet_inconnu"));
   const s = seanceParId(r.seance) || { jour: parseYmd(r.seance.split("_")[1]), heure: r.seance.split("_")[2].replace(/(\d\d)(\d\d)/,"$1:$2"), version:"VF", film: film(r.seance.split("_")[0]) };
   const f = s.film;
+  if (!f) return pageMessage(t("billet_inconnu"));
   return '<section class="section" style="padding-top:32px"><div class="wrap"><div class="no-print">'+etapes(3)+'</div>'+
   '<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start"><div style="flex:1 1 360px"><h1 class="titre-page" tabindex="-1">'+t("c_reserve")+'</h1><p class="sous" style="font-size:19px;color:var(--clair)">'+t("c_txt",{e:esc(r.email)})+'</p>'+
   '<div class="no-print" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><button type="button" class="btn" data-action="imprimer">'+t("imprimer")+'</button><a href="#/compte" class="btn btn-contour">'+t("mes_resa")+'</a><a href="#/programme" class="btn btn-contour">'+t("retour_prog")+'</a></div></div>'+
@@ -495,7 +519,7 @@ pages.infos = () => '<section class="section"><div class="wrap"><h1 class="titre
   [["adresse","Kino &amp; Co<br>[Numéro et rue]<br>[Code postal] [Ville]"],["horaires",t("horaires_txt")],["acces",t("acces_txt")],["access",t("access_txt")]].map(([k,v])=>'<div><h2 style="margin:0 0 10px;font:700 26px var(--serif)">'+t(k)+'</h2><p style="margin:0;color:var(--clair);font-size:17px;line-height:1.6">'+v+'</p></div>').join("")+
   '</div><div style="margin-top:72px;max-width:720px"><h2 class="titre-section" style="font-size:40px;margin-bottom:24px">'+t("ecrire")+'</h2><form id="form-contact" class="panneau" novalidate style="display:flex;flex-direction:column;gap:20px">'+
   '<div class="form-grille"><div class="champ" id="c-cnom"><label for="cnom">'+t("nom")+'</label><input id="cnom" autocomplete="name" aria-describedby="e-cnom"><span class="erreur" id="e-cnom">'+t("err_nom")+'</span></div><div class="champ" id="c-cmail"><label for="cmail">'+t("email")+'</label><input id="cmail" type="email" autocomplete="email" aria-describedby="e-cmail"><span class="erreur" id="e-cmail">'+t("err_email")+'</span></div></div>'+
-  '<div class="champ"><label for="cmsg">'+t("message")+'</label><textarea id="cmsg" rows="5"></textarea></div><div id="contact-ok" aria-live="polite"></div><div><button type="submit" class="btn">'+t("envoyer")+'</button></div></form></div></div></section>';
+  '<div class="champ" id="c-cmsg"><label for="cmsg">'+t("message")+'</label><textarea id="cmsg" rows="5" aria-describedby="e-cmsg"></textarea><span class="erreur" id="e-cmsg">'+t("err_msg")+'</span></div><div id="contact-ok" aria-live="polite"></div><div><button type="submit" class="btn">'+t("envoyer")+'</button></div></form></div></div></section>';
 
 /* Compte : sans utilisateur connecté = formulaire de connexion / inscription,
    sinon = liste de ses réservations avec bouton d'annulation. (Simulé : rien n'est vérifié.) */
@@ -508,15 +532,20 @@ pages.compte = () => {
     '<form id="form-compte" class="panneau" novalidate style="display:flex;flex-direction:column;gap:20px">'+
     (conn?'':'<div class="champ" id="c-unom"><label for="unom">'+t("nom")+'</label><input id="unom" autocomplete="name" aria-describedby="e-unom"><span class="erreur" id="e-unom">'+t("err_nom")+'</span></div>')+
     '<div class="champ" id="c-umail"><label for="umail">'+t("email")+'</label><input id="umail" type="email" autocomplete="email" aria-describedby="e-umail"><span class="erreur" id="e-umail">'+t("err_email")+'</span></div>'+
-    '<div class="champ"><label for="umdp">'+t("mdp")+'</label><input id="umdp" type="password" autocomplete="'+(conn?"current-password":"new-password")+'"></div>'+
+    '<div class="champ" id="c-umdp"><label for="umdp">'+t("mdp")+'</label><input id="umdp" type="password" autocomplete="'+(conn?"current-password":"new-password")+'" aria-describedby="e-umdp"><span class="erreur" id="e-umdp">'+t("err_mdp")+'</span></div>'+
     '<p class="note-demo">'+t("demo_compte")+'</p><div><button type="submit" class="btn">'+(conn?t("se_connecter"):t("creer"))+'</button></div></form></div></section>';
   }
-  const rs = reservations().slice().reverse();
+  /* Seulement les réservations de la personne connectée (avant, on voyait celles de tous les comptes du navigateur) */
+  const moi = u.email.toLowerCase();
+  const rs = reservations().filter(r => String(r.client || r.email).toLowerCase() === moi && film(r.seance.split("_")[0])).reverse();
   return '<section class="section"><div class="wrap"><div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div><h1 class="titre-page" tabindex="-1">'+t("bonjour",{n:esc(u.nom.split(" ")[0])})+'</h1><p class="sous">'+esc(u.email)+'</p></div><button type="button" class="btn btn-contour" data-action="deconnexion">'+t("deconnexion")+'</button></div>'+
   '<h2 class="titre-section" style="font-size:36px;margin:56px 0 8px">'+t("liste_resa")+'</h2><div id="compte-msg" aria-live="polite"></div>'+
   (rs.length ? rs.map(r => {
     const f = film(r.seance.split("_")[0]); const jr = parseYmd(r.seance.split("_")[1]); const h = r.seance.split("_")[2].replace(/(\d\d)(\d\d)/,"$1:$2");
-    return '<article class="liste-film"><div style="width:64px;flex:none">'+affiche(f,"64px",false,false)+'</div><div style="flex:1 1 280px"><h3 style="margin:0;font:600 24px var(--serif)">'+esc(f.titre)+'</h3><p style="margin:4px 0 0;color:var(--clair)">'+dateLongue(jr)+', '+h+', '+t("salle_n",{n:f.salle}).toLowerCase()+'</p><p style="margin:2px 0 0;color:var(--doux);font-size:15px">'+t("places")+' '+triPlaces(r.places).join(", ")+' · '+euros(r.total)+' · '+r.code+'</p></div><div style="display:flex;flex-wrap:wrap;gap:10px"><a href="#/billet/'+r.code+'" class="btn">'+t("voir_billet")+'</a><button type="button" class="btn btn-contour" data-action="annuler" data-code="'+r.code+'">'+t("annuler_resa")+'</button></div></article>';
+    const passee = new Date(jr.getFullYear(), jr.getMonth(), jr.getDate(), +h.slice(0,2), +h.slice(3)) < new Date();
+    return '<article class="liste-film"><div style="width:64px;flex:none">'+affiche(f,"64px",false,false)+'</div><div style="flex:1 1 280px"><h3 style="margin:0;font:600 24px var(--serif)">'+esc(f.titre)+'</h3><p style="margin:4px 0 0;color:var(--clair)">'+dateLongue(jr)+', '+h+', '+minus(t("salle_n",{n:f.salle}))+'</p><p style="margin:2px 0 0;color:var(--doux);font-size:15px">'+t("places")+' '+triPlaces(r.places).join(", ")+' · '+euros(r.total)+' · '+esc(r.code)+'</p></div><div style="display:flex;flex-wrap:wrap;gap:10px"><a href="#/billet/'+esc(r.code)+'" class="btn">'+t("voir_billet")+'</a>'+
+     /* On ne peut plus annuler une séance déjà commencée */
+     (passee ? '' : '<button type="button" class="btn btn-contour" data-action="annuler" data-code="'+esc(r.code)+'">'+t("annuler_resa")+'</button>')+'</div></article>';
   }).join("") : '<p class="sous">'+t("aucune_resa")+' <a href="#/programme">'+t("tout_prog")+'</a></p>')+
   '<p class="note-demo" style="margin-top:32px">'+t("demo_compte")+'</p></div></section>';
 };
@@ -536,16 +565,16 @@ let derniereRoute = "";
    met à jour le menu, le titre de l'onglet, et place le focus sur le titre (accessibilité). */
 function afficher(garderFocus){
   const r = route(); const app = $("#app");
-  const fn = pages[r.nom];
+  const fn = Object.prototype.hasOwnProperty.call(pages, r.nom) ? pages[r.nom] : null;
   if (r.nom==="film" && derniereRoute!==location.hash) etat.jourFilm = 0;
   app.innerHTML = fn ? fn(r.arg) : pageMessage(t("introuvable"));
   $$(".nav a, .compte").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav===r.nom || (r.nom==="film"&&a.dataset.nav==="programme")));
   $$("[data-nav]").forEach(a => { if (a.hasAttribute("aria-current")) a.setAttribute("aria-current","page"); });
   const titres = {accueil:"",programme:t("nav_prog"),prochainement:t("prochainement"),tarifs:t("tarifs"),infos:t("infos"),compte:t("nav_compte"),reserver:t("e_places"),paiement:t("paiement"),billet:t("e_billet")};
   const f = r.nom==="film" && film(r.arg);
-  document.title = (f ? f.titre+" – " : (titres[r.nom] ? titres[r.nom]+" – " : "")) + "Kino & Co";
+  document.title = (f ? f.titre+" – " : (Object.prototype.hasOwnProperty.call(titres, r.nom) && titres[r.nom] ? titres[r.nom]+" – " : "")) + "Kino & Co";
   if (!garderFocus){
-    if (derniereRoute !== location.hash){ window.scrollTo(0,0); const h = $("h1", app); if (h && derniereRoute) h.focus({preventScroll:true}); }
+    if (derniereRoute !== location.hash){ window.scrollTo({top:0, left:0, behavior:"instant"}); const h = $("h1", app); if (h && derniereRoute) h.focus({preventScroll:true}); }
   }
   derniereRoute = location.hash;
   $("#entete").classList.remove("ouvert"); $("#burger").setAttribute("aria-expanded","false");
@@ -553,13 +582,14 @@ function afficher(garderFocus){
 }
 /* Redessine la page actuelle sans remonter en haut, et remet le focus sur le bouton cliqué */
 function rerendre(selecteurFocus){
-  const y = window.scrollY; afficher(true); window.scrollTo(0,y);
+  const y = window.scrollY; afficher(true); window.scrollTo({top:y, left:0, behavior:"instant"});
   if (selecteurFocus){ const el = $(selecteurFocus); if (el) el.focus({preventScroll:true}); }
 }
 /* Traduit les textes fixes (en-tête, pied de page) qui ont un attribut data-t */
 function appliquerLangue(){
   document.documentElement.lang = lang;
   $$("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  $$("[data-t-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.tAria)));
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===lang));
 }
 
@@ -568,10 +598,12 @@ function appliquerLangue(){
    de l'élément cliqué pour savoir quoi faire. */
 /* ---------- Actions ---------- */
 document.addEventListener("click", e => {
+  /* Clic sur le fond sombre autour de la bande-annonce : on ferme la fenêtre */
+  if (e.target.id==="dlg-bande"){ e.target.close(); return; }
   const el = e.target.closest("[data-action],[data-lang],#burger,#dlg-fermer"); if (!el) return;
   if (el.id==="burger"){ const o = $("#entete").classList.toggle("ouvert"); el.setAttribute("aria-expanded", o); return; }
   if (el.id==="dlg-fermer"){ $("#dlg-bande").close(); return; }
-  if (el.dataset.lang){ lang = el.dataset.lang; store.set("lang", lang); appliquerLangue(); rerendre(); return; }
+  if (el.dataset.lang){ lang = el.dataset.lang; store.set("lang", lang); appliquerLangue(); rerendre('[data-lang="'+lang+'"]'); return; }
   const a = el.dataset.action;
   if (a==="pause"){ etat.pause = !etat.pause; rerendre('[data-action="pause"]'); }
   else if (a==="jour"){ etat[el.dataset.cle] = +el.dataset.i; rerendre('[data-action="jour"][data-i="'+el.dataset.i+'"]'); }
@@ -580,8 +612,8 @@ document.addEventListener("click", e => {
   else if (a==="bande"){ $("#dlg-titre").textContent = el.dataset.titre; $("#dlg-bande").showModal(); }
   else if (a==="siege"){
     const p = el.dataset.p, b = brouillon, i = b.places.indexOf(p);
-    b.max = false;
-    if (i>=0){ b.places.splice(i,1); const tf=b.tarifs; if (tf.plein) tf.plein--; else if (tf.reduit) tf.reduit--; else if (tf.enfant) tf.enfant--; }
+    b.max = false; b.conflit = false;
+    if (i>=0){ b.places.splice(i,1); ajusterTarifs(b); }
     else if (b.places.length>=8){ b.max = true; }
     else { b.places.push(p); b.tarifs.plein++; }
     store.set("brouillon", b); rerendre('[data-p="'+p+'"]');
@@ -616,29 +648,41 @@ function lierFormulaires(){
   if (fp) fp.addEventListener("submit", e => {
     e.preventDefault();
     const v = id => $("#"+id).value.trim();
-    const ok = [marquer("nom", v("nom").length>1), marquer("email", emailOk(v("email"))), marquer("carte", /^\d{16}$/.test(v("carte").replace(/\s/g,""))), marquer("exp", /^(0[1-9]|1[0-2])\/\d{2}$/.test(v("exp"))), marquer("cvc", /^\d{3}$/.test(v("cvc")))];
+    /* Date d'expiration : bon format, et pas déjà passée (une carte « 12/26 » marche jusqu'à fin décembre 2026) */
+    const expFormat = /^(0[1-9]|1[0-2])\/\d{2}$/.test(v("exp"));
+    const expPassee = expFormat && (() => { const [m,a] = v("exp").split("/").map(Number); return new Date(2000+a, m, 1) <= new Date(); })();
+    $("#e-exp").textContent = expPassee ? t("err_exp_passe") : t("err_exp");
+    const ok = [marquer("nom", v("nom").length>1), marquer("email", emailOk(v("email"))), marquer("carte", /^\d{16}$/.test(v("carte").replace(/\s/g,""))), marquer("exp", expFormat && !expPassee), marquer("cvc", /^\d{3}$/.test(v("cvc")))];
     if (ok.includes(false)){ const premier = $(".en-erreur input"); if (premier) premier.focus(); return; }
     const b = brouillon, lettres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let code = "KC-"; for (let i=0;i<6;i++) code += lettres[Math.floor(Math.random()*lettres.length)];
-    const r = { code, seance:b.seance, places:triPlaces(b.places), tarifs:b.tarifs, total:totalDe(b.tarifs), nom:v("nom"), email:v("email"), creee:new Date().toISOString() };
+    /* La séance a commencé pendant qu'on remplissait le formulaire : on réaffiche la page (message d'erreur) */
+    const sc = seanceParId(b.seance); if (!sc || estPassee(sc)){ rerendre(); return; }
+    /* Une place a été prise entre-temps : retour au plan de salle, qui l'enlève et prévient la personne */
+    const pris = placesPrises(b.seance); if (b.places.some(p => pris.has(p))){ location.hash = "#/reserver/"+b.seance; return; }
+    /* Code de réservation au hasard, en vérifiant qu'il n'existe pas déjà */
+    let code; do { code = "KC-"; for (let i=0;i<6;i++) code += lettres[Math.floor(Math.random()*lettres.length)]; } while (reservations().some(x => x.code === code));
+    const u = store.get("utilisateur", null);
+    /* client = e-mail du compte connecté : la réservation apparaîtra dans « Mes réservations » */
+    const r = { code, seance:b.seance, places:triPlaces(b.places), tarifs:b.tarifs, total:totalDe(b.tarifs), nom:v("nom"), email:v("email"), client: u ? u.email : v("email"), creee:new Date().toISOString() };
     const all = reservations(); all.push(r); store.set("reservations", all);
-    if (!store.get("utilisateur", null)) store.set("utilisateur", { nom:r.nom, email:r.email });
+    if (!u) store.set("utilisateur", { nom:r.nom, email:r.email });
     brouillon = null; store.set("brouillon", null);
     location.hash = "#/billet/"+code;
   });
   const fc = $("#form-contact");
   if (fc) fc.addEventListener("submit", e => {
     e.preventDefault();
-    const ok = [marquer("cnom", $("#cnom").value.trim().length>1), marquer("cmail", emailOk($("#cmail").value.trim()))];
-    if (ok.includes(false)) return;
+    const ok = [marquer("cnom", $("#cnom").value.trim().length>1), marquer("cmail", emailOk($("#cmail").value.trim())), marquer("cmsg", $("#cmsg").value.trim().length>0)];
+    if (ok.includes(false)){ $("#contact-ok").innerHTML = ""; const premier = $(".en-erreur input, .en-erreur textarea"); if (premier) premier.focus(); return; }
     fc.reset(); $("#contact-ok").innerHTML = '<p class="message-ok">'+t("envoye")+'</p>';
   });
   const fu = $("#form-compte");
   if (fu) fu.addEventListener("submit", e => {
     e.preventDefault();
     const mail = $("#umail").value.trim(), nomEl = $("#unom");
-    const ok = [marquer("umail", emailOk(mail))]; if (nomEl) ok.push(marquer("unom", nomEl.value.trim().length>1));
-    if (ok.includes(false)) return;
+    const ok = [marquer("umail", emailOk(mail))]; if (nomEl) ok.unshift(marquer("unom", nomEl.value.trim().length>1));
+    ok.push(marquer("umdp", $("#umdp").value.length>=6));
+    if (ok.includes(false)){ const premier = $(".en-erreur input"); if (premier) premier.focus(); return; }
     const nom = nomEl ? nomEl.value.trim() : (mail.split("@")[0].replace(/[._-]/g," ").replace(/\b\w/g, c=>c.toUpperCase()));
     store.set("utilisateur", { nom, email: mail }); rerendre();
   });
@@ -647,6 +691,9 @@ function lierFormulaires(){
 
 /* ---------- Démarrage ---------- */
 /* Quand l'adresse change (clic sur un lien), on affiche la nouvelle page */
+/* Lien « Aller au contenu » : on met le focus sur le contenu sans changer l'adresse
+   (sinon le routeur croyait qu'on demandait une page « app », qui n'existe pas) */
+$('a[href="#app"]').addEventListener("click", e => { e.preventDefault(); $("#app").focus(); });
 window.addEventListener("hashchange", () => afficher(false));
 appliquerLangue();
 afficher(false);
